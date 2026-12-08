@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SHRDLU积木世界：用简单的中文指令，观察机器怎样联系语言、场景与动作。适合人工智能通识课堂。">
+<title>SHRDLU 积木世界 · 机器怎样理解一句话？</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='17' width='22' height='19' fill='%23b95045'/%3E%3Cpath d='M17 17 28 3 39 17Z' fill='%233e735b'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--navy:#29375f;--blue:#e9edf5;--ink:#252d3d;--muted:#667085;--line:#dce0e8;--paper:#f5f6f8;--gold:#aa7827;--red:#b34b42;--green:#28664d;--yellow:#fcf8ed}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:5px;padding:10px 17px}button:hover:not(:disabled){background:var(--blue)}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #c99c50;outline-offset:4px}.top{background:var(--navy);color:#fff;padding:23px max(24px,calc((100vw - 1200px)/2));display:flex;gap:30px;align-items:center}.brand{font:30px Georgia,"Times New Roman",serif;letter-spacing:2px}.top small{color:#c5cee0;font-size:13px}.grow{flex:1}.ghost{background:#ffffff10;color:#fff;border-color:#7887a9}.wrap{max-width:1200px;margin:auto;padding:28px 24px 230px}h1{font:600 36px/1.3 "Songti SC","STSong",serif;color:var(--navy);margin:0 0 12px}h2{font-size:21px;line-height:1.5;color:var(--navy);margin:0 0 14px}h3{font-size:16px;color:var(--navy)}p{margin-top:0}.intro{max-width:880px;color:#556174;font-size:16px}.sub{color:var(--muted);font-size:13px}.small{font-size:12px}.notice{font-size:13px;background:var(--yellow);border:1px solid #dec89e;padding:12px 15px;border-radius:5px}.tab-row{display:flex;gap:0;border-bottom:1px solid var(--line);margin:20px 0;overflow-x:auto}.tab-row button{border:0;border-radius:0;background:none;padding:11px 18px;color:var(--muted);white-space:nowrap}.tab-row button.active{color:var(--navy);font-weight:600;box-shadow:inset 0 -3px var(--gold)}.mode-panel{display:none}.mode-panel.active{display:block}.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;margin:18px 0}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.badge{border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;color:var(--muted);white-space:nowrap}.badge.blue{background:var(--blue);color:var(--navy)}.badge.good{background:#e4f1e8;color:var(--green)}.badge.warn{background:#f9e7e3;color:var(--red)}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.7fr);gap:22px;align-items:start}.world{margin-top:18px;background:#e9edec;border:1px solid #ccd5d2;border-radius:6px;padding:8px;position:relative}.world svg{display:block;width:100%;height:auto;min-height:260px}.world-caption{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:12px;padding:6px 8px}.object{cursor:pointer}.object:focus{outline:none}.object:hover .object-outline,.object:focus .object-outline{stroke:#aa7827;stroke-width:5;stroke-dasharray:5 3}.object.selected .object-outline{stroke:#29375f;stroke-width:6}.object.referenced .object-outline{stroke:#aa7827;stroke-width:5;stroke-dasharray:7 4}.object-label{font:13px "PingFang SC","Microsoft YaHei",sans-serif;fill:#465262;paint-order:stroke;stroke:#e9edec;stroke-width:5px;stroke-linejoin:round}.arm{transition:transform .42s ease}.scene-actions{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}.selection-text{font-size:13px;color:var(--muted)}.command-form{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.command-form label{font-weight:600;color:var(--navy)}.input-row{display:flex;gap:10px;margin-top:8px}.input-row .primary{flex-shrink:0;white-space:nowrap}input{width:100%;border:1px solid #b8c0ce;border-radius:5px;background:#fff;color:var(--ink);padding:11px 13px;min-height:46px}input::placeholder{color:#87909e}.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.primary:hover:not(:disabled){background:#40517e}.gold{background:#f5ebd6;border-color:#c8a66b;color:#704f16}.text{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--navy);padding:5px}.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.suggestions button{font-size:13px;min-height:35px;padding:6px 11px;border-radius:20px;background:var(--paper)}.suggestions button:hover{border-color:#8290aa}.status{border-left:3px solid var(--navy);background:var(--blue);padding:13px 16px;margin:16px 0;font-size:15px}.status.good{border-color:var(--green);background:#ebf3ed}.status.warn{border-color:var(--red);background:#fbece9}.clarify{background:var(--yellow);border:1px solid #dec89e;padding:15px;margin-top:14px;border-radius:5px}.clarify h3{margin:0 0 6px}.clarify button{font-size:13px;min-height:36px;padding:6px 10px}.dialogue{max-height:430px;overflow:auto;padding-right:3px}.empty-message{text-align:center;color:var(--muted);padding:36px 12px}.message{padding:14px 0;border-bottom:1px solid var(--line)}.message:last-child{border-bottom:0}.speaker{font-size:12px;color:var(--muted);margin-bottom:3px}.message p{margin:0;font-size:14px;line-height:1.8}.message.user p{color:var(--navy);font-weight:600}.message.system p{color:#455d50}.message small{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.65}.memory{border-left:3px solid #c8a66b;background:var(--yellow);padding:12px 15px;margin-top:14px}.memory b{color:#715520}.trace{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.trace.open{display:block}.trace-steps{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;gap:6px;align-items:center}.trace-step{padding:10px 8px;background:var(--paper);font-size:12px;color:var(--muted);line-height:1.6}.trace-step b{display:block;color:var(--navy);font-size:13px;margin-bottom:4px}.trace-arrow{text-align:center;color:var(--gold)}.context-pill{display:inline-block;background:var(--blue);padding:1px 7px;border-radius:3px;color:var(--navy);font-size:12px}.inventory{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.inventory button{font-size:12px;min-height:34px;padding:5px 9px;display:flex;gap:6px;align-items:center}.dot{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--dot)}.help-list{padding-left:22px;margin-bottom:0}.help-list li{margin:8px 0}.section-heading{margin-top:24px}.history-intro{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.history-intro img{display:block;width:100%;border:1px solid var(--line);border-radius:5px}.caption{font-size:12px;color:var(--muted);margin-top:8px}.quote{margin:18px 0;background:var(--blue);border-left:3px solid var(--navy);padding:19px 22px;font-size:17px;line-height:1.8;color:var(--navy)}.quote small{display:block;font-size:12px;color:var(--muted);margin-top:7px}.history-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.history-grid h3{margin-top:0}.history-grid p{font-size:14px;color:#556174}.boundary{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}.sources{font-size:13px}.sources li{margin:9px 0}a{color:var(--navy);text-underline-offset:3px;overflow-wrap:anywhere}textarea{border:1px solid var(--line);border-radius:4px;padding:10px;background:#fff;min-height:42px;color:var(--ink);width:100%;resize:vertical}.answer-btn.active{background:var(--blue);border-color:var(--navy)}.version{border:1px solid var(--line);border-radius:5px;padding:12px;margin:10px 0}.version b{color:var(--navy)}.version p{font-size:13px;margin:4px 0}.modal-back{position:fixed;inset:0;background:#17223b88;display:none;align-items:center;justify-content:center;padding:22px;z-index:12}.modal-back.open{display:flex}.modal{background:var(--paper);padding:27px;border-radius:9px;max-width:640px;width:100%;max-height:90vh;overflow:auto}.modal h2{font:27px "Songti SC","STSong",serif}.modal .close{float:right;border:0;background:none;font-size:23px;padding:0;min-height:30px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:6px;padding:11px 20px;display:none;z-index:15;max-width:90%;font-size:13px}.toast.show{display:block}.guide-focus{outline:4px solid var(--gold)!important;outline-offset:5px;box-shadow:0 0 0 10px #aa78272a;scroll-margin-bottom:310px;scroll-margin-top:30px}.flow{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:10;margin:0;width:min(1050px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;background:#fff;border:1px solid #b7bfd0;border-radius:8px;box-shadow:0 5px 25px #25315318;padding:16px 19px}.flow-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.flow-top b{color:var(--navy)}.flow-round{font-size:12px;color:var(--gold);font-weight:600}.flow-step{margin:8px 0;font-size:15px;color:var(--navy);font-weight:600}.flow-detail{font-size:13px;line-height:1.8;color:#4f5c70;margin:5px 0}.flow-observe{font-size:13px;background:var(--blue);padding:10px 12px;border-radius:4px;margin:10px 0}.flow-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:10px}.flow-actions button{min-height:36px;padding:6px 12px;font-size:13px}.flow.collapsed .flow-step,.flow.collapsed .flow-detail,.flow.collapsed .flow-observe,.flow.collapsed .flow-actions .flow-nav{display:none}.flow.collapsed{padding:9px 15px;max-width:360px;margin-left:auto}.divider{height:1px;background:var(--line);margin:18px 0}.legend-line{display:inline-flex;align-items:center;gap:6px;margin-right:14px}.legend-line i{width:15px;height:4px;display:inline-block;background:var(--navy)}.legend-line.gold i{background:var(--gold)}.no-motion .arm{transition:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.dialogue{max-height:360px}.history-intro{grid-template-columns:1fr}.history-intro img{max-height:350px;object-fit:contain;background:#e8eceb}.history-grid{grid-template-columns:1fr;gap:0}}
+@media(max-width:550px){h1{font-size:30px}.brand{font-size:25px}.top{padding:18px;gap:15px}.top small{display:none}.wrap{padding:20px 14px 230px}.panel{padding:16px}.input-row{flex-direction:column}.input-row button{width:100%}.scene-actions{align-items:flex-start;flex-direction:column}.trace-steps{grid-template-columns:1fr}.trace-arrow{transform:rotate(90deg)}.world-caption{font-size:11px}.world{padding:4px}.suggestions{gap:6px}.suggestions button{font-size:12px}.history-intro img{max-height:250px}.flow{bottom:8px;padding:12px 14px;width:calc(100vw - 20px);max-height:48vh}.flow:not(.expanded) .flow-detail,.flow:not(.expanded) .flow-observe{display:none}.flow:not(.expanded) .flow-step{font-size:13px;margin:6px 0}.flow:not(.expanded) .flow-actions{margin-top:4px}.flow:not(.expanded) .flow-actions button{min-height:32px;padding:5px 8px}.flow-detail{font-size:12px}.flow-actions button{font-size:12px}.flow.collapsed{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">SHRDLU</div><small>当语言遇到一个可以看见、可以改变的世界</small><div class="grow"></div><button class="ghost" id="openGuide">使用提示</button></header>
+<main class="wrap">
+<h1>机器怎样把“它”，变成一块积木？</h1>
+<p class="intro">一句“把它放上去”，离开具体场景就可能让人摸不着头脑。维诺格拉德的 SHRDLU 在有限的积木世界中，把语言、物体、动作和对话记录联系起来。你可以在这里改变场景，看它怎样找到对象、检查动作，又怎样说出“我不明白”。</p>
+<div class="notice"><b>先观察，再输入。</b>点击下面的示例命令，或直接点选积木。页面支持简单的中文句子；这是教学简化模拟，不是 SHRDLU 原程序，也不是通用中文理解系统。</div>
+<div class="tab-row" role="tablist" aria-label="案例内容"><button class="active" id="tab-experiment" role="tab" aria-selected="true" aria-controls="mode-experiment" data-mode="experiment">动手演示</button><button id="tab-history" role="tab" aria-selected="false" aria-controls="mode-history" data-mode="history">看看真实系统</button><button id="tab-notes" role="tab" aria-selected="false" aria-controls="mode-notes" data-mode="notes">我的观察</button></div>
+<section class="mode-panel active" id="mode-experiment" role="tabpanel" aria-labelledby="tab-experiment">
+<div class="layout">
+<div class="panel">
+<div class="row spread"><div><span class="sub">一个有限的世界：7个物体，几个动作</span><h2 id="sceneTitle" style="margin:4px 0">先给机器一个明确的任务</h2></div><span class="badge" id="sceneBadge">等待指令</span></div>
+<div class="world"><svg id="blocksWorld" viewBox="0 0 720 440" role="group" aria-label="积木场景。可点击物体进行选择，也可以点击空白桌面放置物体。"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#cbd5cf" stroke-width=".7"/></pattern></defs><rect width="720" height="440" fill="#e9edec"/><rect x="0" y="60" width="720" height="330" fill="url(#grid)"/><path d="M0 385H720" stroke="#99aaa1" stroke-width="3"/><path d="M0 391H720" stroke="#d5ded8" stroke-width="12"/><rect id="tableHit" x="0" y="300" width="720" height="90" fill="transparent" style="cursor:crosshair" aria-label="桌面空白区域"/><g id="supportLayer"></g><g id="objectLayer"></g><g id="arm" class="arm" transform="translate(530,0)" aria-hidden="true"><path d="M0 0V80" stroke="#6b7874" stroke-width="12"/><rect x="-26" y="72" width="52" height="29" rx="5" fill="#a3b1a8" stroke="#566b5e" stroke-width="2"/><path d="M-19 100V139L-31 149M19 100V139L31 149" fill="none" stroke="#566b5e" stroke-width="9" stroke-linecap="round"/><path d="M-31 149H-18M31 149H18" stroke="#566b5e" stroke-width="8" stroke-linecap="round"/></g><text x="24" y="36" font-size="13" fill="#637269">桌面上的每一块物体，都有颜色、形状、大小和位置</text><text x="24" y="422" font-size="12" fill="#637269">教学场景 · 可点击物体 · 点击桌面放置所选积木</text></svg><div class="world-caption"><span><span class="legend-line"><i></i>当前选中</span><span class="legend-line gold"><i></i>对话中提到的物体</span></span><span id="supportHint">上面的物体要靠下面的物体支撑</span></div></div>
+<div class="scene-actions"><span class="selection-text" id="selectionText">还没有选中积木</span><div class="row"><button id="pickupButton" disabled>拿起所选积木</button><button id="undoButton" disabled>撤销一步</button><button id="resetButton">恢复初始场景</button></div></div>
+<form class="command-form" id="commandForm"><label for="commandInput">用一句简单中文告诉机器</label><div class="input-row"><input id="commandInput" autocomplete="off" maxlength="80" placeholder="例如：把红色方块放到蓝色方块上" aria-describedby="commandHint"><button class="primary" type="submit">发送指令</button></div><p class="sub" id="commandHint" style="margin:8px 0 0">可试：放到……上、拿起、它、在哪里、上面有什么、为什么。遇到多个可能的对象时，可以选择你想指的那一个。</p><div class="suggestions" aria-label="示例指令"><button type="button" data-command="把红色方块放到蓝色方块上">把红色方块放到蓝色方块上</button><button type="button" data-command="把它拿起来">再试试“它”</button><button type="button" data-command="把红色方块放到绿色金字塔上">金字塔能放上去吗？</button><button type="button" data-command="蓝色方块上面有什么？">问它一个问题</button></div></form>
+<div id="clarification" class="clarify" hidden></div>
+<div class="status" id="machineMessage" role="status" aria-live="polite">先点“把红色方块放到蓝色方块上”。机器会先找到两个物体，再检查红色方块上是否已有东西。</div>
+<div class="trace open" id="trace"><div class="row spread"><h3 style="margin:0">这句话怎样变成动作？</h3><button class="text" id="traceToggle">收起解析</button></div><div class="trace-steps" id="traceSteps" style="margin-top:12px"><div class="trace-step"><b>1 · 找到词语</b>红色、方块、放到……上</div><div class="trace-arrow">→</div><div class="trace-step"><b>2 · 对照场景</b>哪一个物体符合？能不能执行？</div><div class="trace-arrow">→</div><div class="trace-step"><b>3 · 检查与行动</b>找到对象，完成移动，或说明障碍</div></div></div>
+<details><summary><b>直接点击积木也可以</b></summary><p class="sub">单击积木选中，再点击桌面空白处，把普通方块放到那里。也可以选中一块积木，再点击另一块，把它叠上去。点击只完成位置操作，不会自动改写输入框中的句子。</p><div class="inventory" id="inventory"></div></details>
+</div>
+<aside><div class="panel"><div class="row spread"><h2>与机器对话</h2><button class="text" id="clearDialogue">清空对话</button></div><div class="dialogue" id="dialogue" aria-live="polite" aria-relevant="additions"><div class="empty-message">这里会留下你的指令和机器的回应。<br>对话越具体，机器越容易确定你指的是谁。</div></div><div class="memory"><b>现在能记住的上下文</b><p class="sub" id="memoryText" style="margin:5px 0 0">尚未提到任何物体。试试先说“拿起绿色方块”，再说“它在哪里？”</p></div></div><div class="panel"><h2>“理解”具体表现在哪里？</h2><p id="understandingText">不是把中文字符换成一个好看的回答，而是确定指称、联系世界状态、执行动作，并能回到刚才的对话。</p><div class="divider"></div><p class="sub">这个世界里的规则很少：桌面和方块能承托物体；金字塔不能承托别的物体；被压住的积木不能直接拿起。场景之外的知识，它一概不知道。</p><button id="boundaryButton">试一条超出世界的指令</button></div></aside>
+</div>
+</section>
+<section class="mode-panel" id="mode-history" role="tabpanel" aria-labelledby="tab-history"><h2>一个狭小的世界，为什么引起了长久的讨论？</h2><p class="intro">SHRDLU 是特里·维诺格拉德（Terry Winograd）在 MIT 研制的自然语言理解程序，主要研制时间通常记为 1968—1970 年。用户用英语与它对话，让它移动虚拟积木、回答有关场景和行动的问题。</p>
+<div class="panel history-intro"><div><img src="assets/blocks_world_illustration.svg" alt="教学绘制的积木世界与机械手示意图，不是SHRDLU原始屏幕"><p class="caption">本页自绘教学示意图：积木、金字塔与机械手。<b>不是 SHRDLU 原始界面或历史照片。</b>原始对话和论文请从下方 MIT、Stanford 链接查看。</p></div><div><h2>它处理的不是一张静态图片</h2><p>程序接收英语句子，结合语法、场景中的物体和之前的对话来消除歧义。它可以执行搬动命令、回答关于场景的问题，并记录、讨论一些计划和动作。</p><p>这里值得注意的，是不同环节开始互相约束：句子的意思要落到具体对象上；动作能否执行，又会反过来影响机器怎样理解和回应。</p><p class="sub">系统的积木世界和语言范围都很有限。它的演示不等于开放世界中的理解，更不能直接等同于今天的大语言模型。</p></div></div>
+<div class="panel"><h2>原始论文怎样描述这项工作</h2><p>MIT DSpace 保存了维诺格拉德的 <i>Procedures as a Representation for Data in a Computer Program for Understanding Natural Language</i>，编号为 MIT AI Technical Report 235，馆藏记录发布日期为 1971 年。摘要说明了系统的目标：用英语回答问题、执行命令、接收信息，并结合语义、上下文和世界知识处理歧义。</p><div class="quote">“A computer cannot deal reasonably with language unless it can ‘understand’ the subject it is discussing.”<small>—— Terry Winograd，MIT AI Technical Report 235，摘要。意思是：如果计算机不能“理解”正在讨论的对象，就难以合理地处理语言。这里的引号是原作者使用的，不必把它当作人类理解的证明。</small></div><p><a href="https://dspace.mit.edu/handle/1721.1/7095" target="_blank" rel="noopener noreferrer">MIT DSpace：阅读原始论文记录，下载 AITR-235.pdf</a></p></div>
+<div class="panel"><h2>从一段真实对话，看三种能力</h2><p>下面三句是原系统示例对话中内容的教学改写，<b>不是原句逐字翻译，也不是本页的对话截图</b>。它们分别对应指称、世界约束和行动记忆。</p><div class="history-grid"><div><h3>“it”到底指谁？</h3><p>用户要求找到一块比手中积木更高的积木，并把它放进盒子。系统会说明自己把“it”理解成了那块更高的积木，而不是盒子。</p></div><div><h3>为什么有些事做不到？</h3><p>面对堆叠两个金字塔的要求，系统回答不能做到。动作不是想怎样就怎样：程序所表示的物体性质会约束计划。</p></div><div><h3>为什么刚才那样做？</h3><p>系统能针对先前的搬动，回答“为了清理某块积木”“为了把它放到另一块上”等原因。它保留的是行动和计划记录。</p></div></div><div class="boundary"><p class="sub">完整英文示例对话见 <a href="http://hci.stanford.edu/winograd/shrdlu/" target="_blank" rel="noopener noreferrer">Stanford HCI / Terry Winograd：SHRDLU 历史资料页</a>。若网络访问失败，可通过 MIT 原始论文核对研究内容；本页没有把该页面保存为本地史料。</p></div></div>
+<div class="panel"><h2>惊叹之后，还要问边界</h2><p>SHRDLU 的成就，来自一个被仔细限定的语言与物体环境。它能处理的词汇、对象关系与任务，不等于人类在日常生活中遇到的所有情况。把演示中的流畅对话直接推成“机器已经理解一切”，会掩盖这些限制。</p><p>维诺格拉德在 1991 年的口述史访谈中，也回顾了示例对话的精心设计与展示式研究的问题。课堂讨论可以停在更具体的地方：语言、知识和行动怎样被连起来？超出预先规定的世界，哪些环节首先失效？</p><p><a href="https://conservancy.umn.edu/handle/11299/107717" target="_blank" rel="noopener noreferrer">Charles Babbage Institute：Terry Winograd 口述史访谈记录，1991</a></p></div>
+</section>
+<section class="mode-panel" id="mode-notes" role="tabpanel" aria-labelledby="tab-notes"><h2>机器明白了什么，又没有明白什么？</h2><p class="intro">可以把它成功移动积木称为一种“理解”，但要说清楚：理解由哪些可以观察的过程组成？它在哪里停止？</p><div class="layout"><div class="panel"><h3>先选一个更接近本页的判断</h3><div class="row"><button class="answer-btn" data-answer="A">能回答积木问题，就说明它理解了所有语言</button><button class="answer-btn" data-answer="B">它能把部分语言联系到场景、动作与上下文</button></div><div class="status" id="answerResult">先完成两轮指令，再选择并写下你的发现。</div><label for="noteText">我的观察</label><textarea id="noteText" rows="5" placeholder="例如：‘它’不是一个固定答案。机器要根据刚才提到的物体确定指称，还要检查这个动作能不能完成。"></textarea><div class="row" style="margin-top:14px"><button class="primary" id="saveButton">保存观察与对话记录</button><button id="exportButton">导出实验记录</button></div></div><div class="panel"><h3>保存的版本</h3><div id="versions"><p class="sub">还没有保存。试试一次成功指令、一次含混指令，再留下你的发现。</p></div><p class="sub">保存的版本只保留在当前页面中；导出后可在关闭页面后继续查看。</p></div></div></section>
+<section class="panel sources"><h2>史料与模拟说明</h2><ul><li>Terry Winograd，<i>Procedures as a Representation for Data in a Computer Program for Understanding Natural Language</i>，MIT AI Technical Report 235，MIT DSpace 馆藏记录日期为1971年；研究通常记为1968—1970年。<a href="https://dspace.mit.edu/handle/1721.1/7095" target="_blank" rel="noopener noreferrer">原始论文记录</a>。</li><li><a href="http://hci.stanford.edu/winograd/shrdlu/" target="_blank" rel="noopener noreferrer">Stanford HCI / Terry Winograd：SHRDLU 历史资料、原始对话与相关文件</a>。<a href="https://conservancy.umn.edu/handle/11299/107717" target="_blank" rel="noopener noreferrer">Charles Babbage Institute：1991年口述史访谈</a>。</li><li>本页使用自绘积木和简单中文规则解析，演示指称、上下文、动作约束和对话记录。场景、词汇与操作均是教学简化，不复刻原系统的语法分析、规划算法或完整对话，也不调用大语言模型。</li></ul></section>
+</main>
+<aside class="flow" id="flowGuide"><div class="flow-top"><div><span class="flow-round" id="flowRound"></span><b>SHRDLU 积木世界</b></div><button class="text" id="flowToggle">收起提示</button></div><div class="flow-step" id="flowStep"></div><div class="flow-detail" id="flowDetail"></div><div class="flow-observe" id="flowObserve"></div><div class="flow-actions"><button class="primary" id="flowGo">带我去</button><button class="flow-nav" id="flowDone">完成，进入下一轮</button><button class="flow-nav" id="flowPrev">上一轮</button><button class="text flow-nav" id="flowFree">跳过引导，自由实验</button></div></aside>
+<div class="modal-back" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="modal"><button class="close" aria-label="关闭使用提示">×</button><h2 id="guideTitle">三轮对话，看见语言怎样落地</h2><p>第一轮，让机器执行一条明确的命令；第二轮，用“它”或一条含混指令，观察上下文与追问；第三轮，让它做一件不可能的事。</p><p>不用写程序。点击示例命令即可。你可以观察：机器找到的究竟是哪个物体？它为什么能做，或不能做？</p><button class="primary close-action">开始实验</button></div></div><div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OBJECTS={
+ red:{name:'红色方块',color:'红色',shape:'cube',hex:'#c55c50',dark:'#9f413b',light:'#df8377',size:'big'},
+ blue:{name:'蓝色方块',color:'蓝色',shape:'cube',hex:'#6387a8',dark:'#41627e',light:'#8caac4',size:'big'},
+ green:{name:'绿色方块',color:'绿色',shape:'cube',hex:'#598b70',dark:'#3c6851',light:'#82aa8e',size:'big'},
+ smallRed:{name:'小红方块',color:'红色',shape:'cube',hex:'#ce7267',dark:'#a44a40',light:'#e59a8c',size:'small'},
+ yellow:{name:'黄色方块',color:'黄色',shape:'cube',hex:'#d4af5b',dark:'#aa843a',light:'#e6cb88',size:'small'},
+ greenPyramid:{name:'绿色金字塔',color:'绿色',shape:'pyramid',hex:'#478265',dark:'#2c6048',light:'#74a58b',size:'big'},
+ redPyramid:{name:'红色金字塔',color:'红色',shape:'pyramid',hex:'#bc6855',dark:'#914638',light:'#da9380',size:'small'}
+};
+const initialState=()=>({red:{x:175,y:275,support:'table'},blue:{x:550,y:275,support:'table'},green:{x:365,y:275,support:'table'},smallRed:{x:365,y:191,support:'green'},yellow:{x:75,y:295,support:'table'},greenPyramid:{x:265,y:278,support:'table'},redPyramid:{x:650,y:298,support:'table'}});
+let state=initialState(),selected=null,referenced=[],history=[],pastStates=[],pending=null,lastTrace=null,versions=[],actionCount=0,flowIndex=0,focusBeforeModal=null;
+const commandExamples=['把红色方块放到蓝色方块上','把它拿起来','把红色方块放到绿色金字塔上','蓝色方块上面有什么？','拿起一个红色方块','把蓝色方块放到蓝色方块上','明天的天气怎么样？'];
+function nameOf(id){return OBJECTS[id]?.name||'桌面'}
+function norm(s){return s.replace(/[\s，。！？!?,、]+/g,'').replace(/^请|^帮我|^帮忙/,'').replace(/^把/,'').replace(/請/g,'请').replace(/臺/g,'台').trim()}
+function snap(){return JSON.parse(JSON.stringify(state))}
+function toast(text){const e=$('#toast');e.textContent=text;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3000)}
+function savePast(){pastStates.push(snap());if(pastStates.length>40)pastStates.shift()}
+function children(id){return Object.keys(state).filter(k=>state[k].support===id)}
+function above(id){const chain=[];let p=state[id]?.support;while(p&&p!=='table'){chain.push(p);p=state[p]?.support}return chain}
+function objectsOn(id){return children(id).map(nameOf).join('、')}
+function setStatus(text,type=''){const e=$('#machineMessage');e.textContent=text;e.className='status '+type}
+function addMessage(speaker,text,detail=''){history.push({speaker,text,detail});if(history.length>60)history.shift()}
+function formatTime(){return new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}
+function cubeSVG(id,x,y){const o=OBJECTS[id],small=o.size==='small',w=small?62:88,h=small?56:72,d=small?13:18;return `<g class="object ${selected===id?'selected':''} ${referenced.includes(id)?'referenced':''}" data-id="${id}" tabindex="0" role="button" aria-label="${o.name}，${state[id].support==='table'?'在桌面上':'在'+nameOf(state[id].support)+'上'}"><path class="object-outline" d="M${x-w/2} ${y}l${d} -${d}h${w}v${h}h-${w}Z" fill="transparent" stroke="transparent"/><path d="M${x-w/2} ${y}l${d} -${d}h${w}l-${d} ${d}Z" fill="${o.light}"/><path d="M${x-w/2} ${y}h${w}v${h}h-${w}Z" fill="${o.hex}"/><path d="M${x+w/2} ${y}l${d} -${d}v${h}l-${d} ${d}Z" fill="${o.dark}"/><text x="${x}" y="${y+h+21}" text-anchor="middle" class="object-label">${o.name}</text></g>`}
+function pyramidSVG(id,x,y){const o=OBJECTS[id],small=o.size==='small',w=small?72:104,h=small?53:74;return `<g class="object ${selected===id?'selected':''} ${referenced.includes(id)?'referenced':''}" data-id="${id}" tabindex="0" role="button" aria-label="${o.name}，${state[id].support==='table'?'在桌面上':'在'+nameOf(state[id].support)+'上'}"><path class="object-outline" d="M${x-w/2} ${y+h}L${x} ${y} ${x+w/2} ${y+h}Z" fill="transparent" stroke="transparent"/><path d="M${x-w/2} ${y+h}L${x} ${y} ${x+5} ${y+h}Z" fill="${o.light}"/><path d="M${x+5} ${y+h}L${x} ${y} ${x+w/2} ${y+h}Z" fill="${o.hex}"/><path d="M${x+5} ${y+h}L${x+w/2} ${y+h} ${x+w/2-7} ${y+h-5}Z" fill="${o.dark}"/><text x="${x}" y="${y+h+21}" text-anchor="middle" class="object-label">${o.name}</text></g>`}
+function drawScene(){
+ const ordered=Object.keys(state).sort((a,b)=>(state[a].support==='table'?0:1)-(state[b].support==='table'?0:1));
+ $('#objectLayer').innerHTML=ordered.map(id=>OBJECTS[id].shape==='cube'?cubeSVG(id,state[id].x,state[id].y):pyramidSVG(id,state[id].x,state[id].y)).join('');
+ const target=selected&&state[selected]?state[selected]:{x:530};$('#arm').setAttribute('transform',`translate(${target.x},0)`);
+ $$('.object').forEach(g=>{g.addEventListener('click',e=>{e.stopPropagation();objectClick(g.dataset.id)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();objectClick(g.dataset.id)}})});
+}
+function objectClick(id){
+ if(pending){resolveClarification(id);return}
+ if(selected&&selected!==id){attemptPlace(selected,id,{direct:true});return}
+ selected=selected===id?null:id;referenced=id?[id]:[];render();
+ if(selected)setStatus(`已选中${nameOf(id)}。可以点另一块积木把它叠上去，或点桌面空白处放下。`)
+}
+function tableClick(e){
+ if(!selected||pending)return;
+ const svg=$('#blocksWorld'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+ const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+ attemptPlace(selected,'table',{direct:true,x:Math.max(65,Math.min(670,p.x))});
+}
+function render(){
+ drawScene();
+ $('#selectionText').textContent=selected?`已选中：${nameOf(selected)}${state[selected].support==='table'?'（桌面）':'（'+nameOf(state[selected].support)+'上）'}`:'还没有选中积木';
+ $('#pickupButton').disabled=!selected;$('#undoButton').disabled=!pastStates.length;
+ $('#sceneBadge').textContent=pending?'需要补充信息':actionCount?`已完成 ${actionCount} 次动作`:'等待指令';
+ $('#sceneBadge').className='badge '+(pending?'warn':actionCount?'good':'');
+ $('#memoryText').innerHTML=history.length?`最近提到：<span class="context-pill">${referenced.length?referenced.map(nameOf).join(' / '):'无明确物体'}</span><br>最近一次动作：${actionCount?esc(history.filter(h=>h.speaker==='机器').at(-1)?.text||'已记录'):'尚未执行'}`:'尚未提到任何物体。试试先说“拿起绿色方块”，再说“它在哪里？”';
+ $('#dialogue').innerHTML=history.length?history.map(h=>`<div class="message ${h.speaker==='你'?'user':h.speaker==='机器'?'system':''}"><div class="speaker">${esc(h.speaker)}</div><p>${esc(h.text)}</p>${h.detail?`<small>${esc(h.detail)}</small>`:''}</div>`).join(''):'<div class="empty-message">对话已清空。积木场景没有改变。<br>再发送一句指令，开始新的对话。</div>';
+ $('#dialogue').scrollTop=$('#dialogue').scrollHeight;
+ $('#inventory').innerHTML=Object.keys(OBJECTS).map(id=>`<button data-object="${id}" class="${selected===id?'gold':''}"><i class="dot" style="--dot:${OBJECTS[id].hex}"></i>${nameOf(id)}</button>`).join('');
+ $$('[data-object]').forEach(b=>b.onclick=()=>objectClick(b.dataset.object));
+}
+function parseObject(t,allowPronoun=true){
+ const hasPronoun=/(^|[^其])它/.test(t);
+ if(allowPronoun&&hasPronoun)return referenced.length===1?referenced[0]:null;
+ if(!t)return [];
+ const ambiguous=/一个|某个|任意|一块/.test(t);
+ const exact=!ambiguous&&Object.keys(OBJECTS).find(id=>OBJECTS[id].name===t||t.includes(OBJECTS[id].name));
+ if(exact)return exact;
+ const color=['红色','蓝色','绿色','黄色'].find(c=>t.includes(c));
+
+ const shape=t.includes('金字塔')?'pyramid':t.includes('方块')?'cube':null;
+ if(!color&&!shape)return [];
+ let candidates=Object.keys(OBJECTS).filter(id=>{
+  const o=OBJECTS[id];
+  if(color&&o.color!==color)return false;
+  if(shape&&o.shape!==shape)return false;
+  return true;
+ });
+ if(/小/.test(t))candidates=candidates.filter(id=>OBJECTS[id].size==='small');
+ else if(/大/.test(t))candidates=candidates.filter(id=>OBJECTS[id].size==='big');
+ else if(color==='红色'&&shape==='cube'&&!/一个|某个|任意|一块/.test(t))candidates=candidates.filter(id=>id==='red');
+ return candidates.length===1?candidates[0]:candidates;
+}
+function firstObject(t){const r=parseObject(t,false);return typeof r==='string'?r:r[0]}
+function splitPlace(t){
+ const m=t.match(/(.+?)(?:放到|放在|移动到|移到|堆到)(.+?)(?:上面|之上|上)$/);
+ if(m)return{source:m[1],target:m[2]};
+ const table=t.match(/^(?:把)?(.+?)(?:放到|放在|移动到|移到)(?:桌面|桌上|桌子上|台上)$/);
+ return table?{source:table[1],target:'桌面'}:null;
+}
+function question(t,raw=''){
+ if(/为什么/.test(t)){
+  const last=[...history].reverse().find(h=>h.detail&&h.speaker==='机器');
+  const text=last?last.detail:'还没有可以解释的动作。先让机器搬动一块积木。';
+  addMessage('你',raw);addMessage('机器',text,'这里只解释本页已经记录的具体动作，不提供开放领域的因果推理。');
+  setStatus(text);showTrace('回溯对话','找到上一条动作记录','说明动作的目标与原因');return;
+ }
+ let subject=null;
+ if(t.includes('它'))subject=referenced.length===1?referenced[0]:null;
+ else if(/上面|顶部/.test(t)){
+  const before=t.split(/上面|顶部/)[0].replace(/.*?(?:放到|放在|移动到|移到|堆到)/,''),matches=parseObject(before,false);
+  if(typeof matches==='string')subject=matches;
+  else if(!matches.length){fail('没有找到问题中提到的物体。','请指定场景中已有的颜色或形状。');return}
+  else{askClarification(matches,`你想问哪一个物体上面有什么？`);return}
+ }else subject=firstObject(t);
+ if(!subject){fail('“它”在这里没有明确的指称。','先提到一个物体，或把颜色、形状说完整。');return}
+ referenced=[subject];
+ if(/上面|顶部/.test(t)){
+  const things=children(subject);const text=things.length?`${nameOf(subject)}上面有${things.map(nameOf).join('、')}。`:`${nameOf(subject)}上面现在没有别的物体。`;
+  addMessage('你',raw);addMessage('机器',text,`对照场景：找到${nameOf(subject)}，再检查直接由它支撑的物体。`);setStatus(text,'good');showTrace('识别问题',`确定：${nameOf(subject)}`,`查到${things.length}个直接支撑的物体`);return;
+ }
+ const text=`${nameOf(subject)}${state[subject].support==='table'?'在桌面上':`在${nameOf(state[subject].support)}上`}。`;
+ addMessage('你',raw);addMessage('机器',text,'位置来自当前的场景状态。');setStatus(text,'good');showTrace('识别问题',`“它”指向${nameOf(subject)}`,'读取当前支撑关系');
+}
+function fail(text,detail=''){const last=history.at(-1);if(last?.speaker==='机器'&&last.text===text)last.detail=last.detail||detail;else addMessage('机器',text,detail);referenced=referenced.filter(id=>state[id]);setStatus(text,'warn');$('#sceneBadge').textContent='无法执行';$('#sceneBadge').className='badge warn';render()}
+function askClarification(ids,question,operation=null){
+ pending={ids,operation,raw:$('#commandInput').value.trim()};referenced=ids;
+ addMessage('你',pending.raw);addMessage('机器',question,'相同描述可以指多个物体；先确认，再行动。');
+ $('#clarification').hidden=false;$('#clarification').innerHTML=`<h3>请选一个具体对象</h3><p class="sub">${esc(question)}</p><div class="row">${ids.map(id=>`<button data-resolve="${id}">${nameOf(id)}</button>`).join('')}<button class="text" data-resolve="cancel">取消这条指令</button></div>`;
+ $$('[data-resolve]').forEach(b=>b.onclick=()=>b.dataset.resolve==='cancel'?cancelClarification():resolveClarification(b.dataset.resolve));
+ setStatus(question,'warn');showTrace('找到描述',`有${ids.length}个物体符合条件`,'等待你补充选择');render();
+}
+function cancelClarification(){pending=null;referenced=[];$('#clarification').hidden=true;setStatus('已取消含混指令，场景没有改变。');addMessage('机器','好的，这条指令没有执行。');render()}
+function resolveClarification(id){
+ if(!pending||!pending.ids.includes(id))return;
+ const operation=pending.operation,raw=pending.raw;pending=null;$('#clarification').hidden=true;referenced=[id];selected=id;
+ addMessage('你',`我指的是${nameOf(id)}。`);
+ if(operation?.type==='place')attemptPlace(operation.source,id,{raw,clarified:true});
+ else if(operation?.type==='placeSource')attemptPlace(id,operation.target,{raw,clarified:true});
+ else if(operation?.type==='pickup')attemptPickup(id,{raw,clarified:true});
+ else{const text=`明白了，你指的是${nameOf(id)}。`;addMessage('机器',text,'指称已由你补充确认。');setStatus(text,'good');render()}
+}
+function canMove(id){return children(id).length===0}
+function attemptPickup(id,opts={}){
+ const original=opts.raw||`拿起${nameOf(id)}`;
+ if(!opts.clarified&&!history.some(h=>h.speaker==='你'&&h.text===original))addMessage('你',original);
+ referenced=[id];selected=id;
+ if(!canMove(id)){
+  const blockers=children(id),text=`拿不起来。${nameOf(id)}上面有${blockers.map(nameOf).join('、')}，要先把它移开。`;
+  addMessage('机器',text,'动作规划前检查：目标物体上方必须没有遮挡。');showTrace('识别“拿起”',`找到${nameOf(id)}`,`被${blockers.map(nameOf).join('、')}压住，不能拿起`);fail(text);return;
+ }
+ const held=Object.keys(state).find(k=>state[k].support==='hand');
+ if(held){const text=`机械手已经拿着${nameOf(held)}，请先把它放到桌面或一块方块上。`;showTrace('识别“拿起”',`机械手正拿着${nameOf(held)}`,'先放下，再拿另一块');fail(text);return}
+ savePast();const support=state[id].support;state[id]={x:585,y:215,support:'hand'};actionCount++;
+ const text=`好，我拿起了${nameOf(id)}。`;
+ addMessage('机器',text,`我拿起${nameOf(id)}，是因为你要求我拿起它。它刚才${support==='table'?'在桌面上':'在'+nameOf(support)+'上'}。`);
+ setStatus(text+' 机械手是位置示意，不是物理抓取模拟。','good');showTrace('识别“拿起”',`找到${nameOf(id)}`,'上方无遮挡，执行抓取');render();
+}
+function attemptPlace(id,target,opts={}){
+ const original=opts.raw||`把${nameOf(id)}放到${target==='table'?'桌面':nameOf(target)}上`;
+ if(!opts.clarified&&!opts.direct&&!history.some(h=>h.speaker==='你'&&h.text===original))addMessage('你',original);
+ referenced=[id];selected=id;
+ if(!state[id])return;
+ if(target!=='table'&&state[target]?.support==='hand'){fail(`不能放到正被拿着的${nameOf(target)}上。请先把它放到桌面。`,'本页只允许在稳定的支撑面上堆叠。');return}
+ if(target!=='table'&&target===id){fail(`不能把${nameOf(id)}放到它自己上面。`,'目标与来源必须是不同物体。');showTrace('识别放置关系','来源和目标相同','拒绝不成立的自指关系');return}
+ if(target!=='table'&&above(id).includes(target)){fail(`不能把${nameOf(id)}放到它下面的物体上。`,'这会形成循环支撑，不符合本页的积木规则。');return}
+ if(!canMove(id)){
+  const blockers=children(id),text=`先不能移动${nameOf(id)}：上面有${blockers.map(nameOf).join('、')}。`;
+  addMessage('机器',text,'执行前先检查目标是否被压住。');showTrace('识别放置关系',`找到${nameOf(id)}`,'先移开上方的物体');fail(text);return;
+ }
+ if(target!=='table'&&OBJECTS[target].shape==='pyramid'){
+  const text=`做不到。${nameOf(target)}是尖顶，不能承托${nameOf(id)}。`;
+  addMessage('机器',text,'语言说得出，不等于世界中的动作做得到。');showTrace('识别放置关系',`目标：${nameOf(target)}`,'金字塔不能作为支撑面');fail(text);return;
+ }
+ if(target!=='table'&&children(target).length){
+  const old=children(target)[0],text=`${nameOf(target)}上面已经有${nameOf(old)}。先把${nameOf(old)}移到桌面，再试一次。`;
+  addMessage('机器',text,'本页为突出场景约束，一个积木表面只承托一个物体。');showTrace('识别放置关系',`目标：${nameOf(target)}`,'目标表面已被占用');fail(text);return;
+ }
+ savePast();const oldSupport=state[id].support;
+ if(target==='table')state[id]={x:opts.x||Math.max(60,Math.min(660,state[id].x+60)),y:OBJECTS[id].shape==='pyramid'?(OBJECTS[id].size==='small'?322:291):(OBJECTS[id].size==='small'?315:288),support:'table'};
+ else state[id]={x:state[target].x,y:state[target].y-(OBJECTS[target].shape==='cube'?(OBJECTS[target].size==='small'?56:72):0)-(OBJECTS[id].size==='small'?4:16),support:target};
+ actionCount++;const text=`好，我把${nameOf(id)}放到了${target==='table'?'桌面':nameOf(target)}上。`;
+ addMessage('机器',text,`我把${nameOf(id)}放到${target==='table'?'桌面':nameOf(target)}上，是因为你提出了这个放置要求。`);
+ setStatus(text,'good');showTrace(opts.clarified?'根据回答消除歧义':'识别放置关系',`来源：${nameOf(id)}；目标：${target==='table'?'桌面':nameOf(target)}`,'检查通过，改变支撑关系');render();
+}
+function handleCommand(raw){
+ const text=norm(raw);if(!text)return;
+ pending=null;$('#clarification').hidden=true;
+ if(/为什么/.test(text)||(!/(?:放到|放在|移动到|移到|堆到)/.test(text)&&/上面有什么|顶部有什么|在哪里|在哪儿|何处|位置/.test(text))){question(text,raw);render();return}
+ const place=splitPlace(text);
+ if(place){
+  let sources=parseObject(place.source),targets=/^(?:桌面|桌上|桌子上|台上)$/.test(place.target)?'table':parseObject(place.target);  if(!sources||!sources.length){addMessage('你',raw);fail('我没有找到要移动的物体。','本页只能识别已显示的颜色、方块和金字塔。');return}
+  if(!targets||!targets.length){addMessage('你',raw);fail('我没有找到放置的目标。','可以说“放到蓝色方块上”或“放到桌面上”。');return}
+  const source=typeof sources==='string'?sources:null,target=typeof targets==='string'?targets:null;
+  if(source&&target){attemptPlace(source,target,{raw});return}
+  if(!source&&!target){addMessage('你',raw);fail('这句话里的来源和目标都不够明确。','请把“谁”和“放到谁上面”分别说具体。');return}
+  if(!source){selected=target;referenced=[target];askClarification(sources,'要移动哪一个物体？',{type:'placeSource',target});return}
+  selected=source;referenced=[source];askClarification(targets,'要放到哪一个物体上？',{type:'place',source});return;
+ }
+ if(/拿起|抓起|拿起来|拾取|抓住|取下/.test(text)){
+  if(/红色方块|蓝色方块|绿色方块|黄色方块/.test(text)&&/(?:^|[^其])它/.test(text)&&referenced.length){addMessage('你',raw);fail('这句话同时出现了“它”和具体描述，我不能确定该采用哪一个。','请只说“拿起它”，或说“拿起红色方块”。');return}
+  const matches=text.includes('它')&&referenced.length===1?referenced[0]:parseObject(text,false);
+  if(!matches||!matches.length){addMessage('你',raw);fail('我不知道该拿起哪一个。',referenced.length>1?'刚才提到过多块物体，请指定一个。':'先说颜色或形状，例如“拿起绿色方块”。');return}
+  if(typeof matches==='string'){attemptPickup(matches,{raw});return}
+  askClarification(matches,'你想拿起哪一个？',{type:'pickup'});return;
+ }
+ if(/放.*桌|放.*台上|放下/.test(text)){
+  const id=selected||(referenced.length===1?referenced[0]:null);
+  if(id){attemptPlace(id,'table',{raw});return}
+ }
+ addMessage('你',raw);fail('这超出了我这个积木世界的词汇和规则。','试试示例命令，或问一个当前场景中物体的位置。');showTrace('读取中文句子','找不到可用的物体或动作','说明限制，不编造回答');
+}
+function showTrace(a,b,c){lastTrace=[a,b,c];$('#traceSteps').innerHTML=`<div class="trace-step"><b>1 · 语言</b>${esc(a)}</div><div class="trace-arrow">→</div><div class="trace-step"><b>2 · 场景</b>${esc(b)}</div><div class="trace-arrow">→</div><div class="trace-step"><b>3 · 行动</b>${esc(c)}</div>`;$('#trace').classList.add('open');$('#traceToggle').textContent='收起解析'}
+function runCommand(text){$('#commandInput').value=text;handleCommand(text);render()}
+function undo(){if(!pastStates.length)return;pending=null;$('#clarification').hidden=true;state=pastStates.pop();selected=null;referenced=[];actionCount=Math.max(0,actionCount-1);addMessage('机器','撤销了上一次位置变化。对话记录保留。','撤销场景不等于抹去对话中的历史。');setStatus('已撤销一步。注意：对话仍然记得刚才发生的事。');render()}
+function reset(){state=initialState();selected=null;referenced=[];history=[];pastStates=[];pending=null;actionCount=0;$('#clarification').hidden=true;$('#commandInput').value='';setStatus('场景与对话已恢复。先点“把红色方块放到蓝色方块上”，观察机器怎样找到两个物体。');showTrace('找到词语','对照场景','检查并执行');render()}
+function clearDialogue(){history=[];referenced=[];pending=null;$('#clarification').hidden=true;setStatus('对话记录已清空，场景没有改变。现在再说“它”，就没有可依靠的上下文了。');render()}
+function switchMode(mode){$$('[data-mode]').forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle('active',active);b.setAttribute('aria-selected',active)});$$('.mode-panel').forEach(p=>p.classList.toggle('active',p.id==='mode-'+mode));window.scrollTo({top:0,behavior:'smooth'})}
+function exportNotes(){const data=['SHRDLU 积木世界｜课堂实验记录','（教学简化模拟，不是原始程序）','',...history.map(h=>`${h.speaker}：${h.text}${h.detail?'\n  '+h.detail:''}`),'','我的观察：',$('#noteText').value||'（未填写）','','边界：本页使用有限中文规则和积木场景，不证明机器具有一般语言理解能力。'];const blob=new Blob([data.join('\n')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SHRDLU_积木世界_实验记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('实验记录已导出')}
+const guide=[{title:'第一轮：一句明确的话，怎样变成积木的移动？',detail:'找到“把红色方块放到蓝色方块上”这条示例命令，点击它，再发送。',observe:'观察：机器找到了哪两个物体？右侧的解析和左侧积木发生了什么变化？',target:'#commandForm',command:'把红色方块放到蓝色方块上'},{title:'第二轮：“它”是谁？为什么有时还要追问？',detail:'在刚才的对话之后，试试“把它拿起来”。也可以重置场景，输入“拿起一个红色方块”，看看机器怎样处理两个可能的对象。',observe:'观察：上下文怎样帮助确定指称？描述不够具体时，系统为什么不猜？',target:'#commandForm',command:'把它拿起来'},{title:'第三轮：说得通的句子，一定能执行吗？',detail:'点击“金字塔能放上去吗？”这条示例。机器要先知道金字塔的形状，才能判断它能不能承托物体。',observe:'观察：拒绝动作不是理解失败；把语言与世界约束联系起来，也是这里的重要能力。',target:'#commandForm',command:'把红色方块放到绿色金字塔上'},{title:'最后：读原始资料，再写下你的判断。',detail:'打开“看看真实系统”，阅读 MIT 论文摘要和原始示例对话的说明。回到“我的观察”，记下你看到的语言、场景与行动之间的联系。',observe:'讨论：这个世界的边界在哪里？成功演示和一般语言理解之间，还差什么？',target:'#tab-history'}];
+function renderFlow(){const f=guide[flowIndex];$('#flowRound').textContent=flowIndex<3?`小实验 ${flowIndex+1} / 3　`:'理解与整理　';$('#flowStep').textContent=f.title;$('#flowDetail').textContent=f.detail;$('#flowObserve').textContent=f.observe;$('#flowPrev').disabled=flowIndex===0;$('#flowDone').textContent=flowIndex===3?'回到第一轮':'完成，进入下一轮'}
+function openModal(){focusBeforeModal=document.activeElement;$('#guideModal').classList.add('open');$('.modal .close').focus()}
+function closeModal(){$('#guideModal').classList.remove('open');focusBeforeModal?.focus()}
+$('#tableHit').addEventListener('click',tableClick);
+$('#commandForm').onsubmit=e=>{e.preventDefault();handleCommand($('#commandInput').value.trim());$('#commandInput').value='';render()};
+$$('[data-command]').forEach(b=>b.onclick=()=>{runCommand(b.dataset.command);if(flowIndex===0&&b.dataset.command.includes('红色方块放到蓝色'))flowIndex=1;else if(flowIndex===1&&b.dataset.command==='把它拿起来')flowIndex=2;else if(flowIndex===2&&b.dataset.command.includes('绿色金字塔'))flowIndex=3;renderFlow()});
+$('#pickupButton').onclick=()=>selected&&attemptPickup(selected,{raw:`拿起${nameOf(selected)}`});$('#undoButton').onclick=undo;$('#resetButton').onclick=reset;$('#clearDialogue').onclick=clearDialogue;
+$('#boundaryButton').onclick=()=>runCommand('明天的天气怎么样？');$('#traceToggle').onclick=()=>{const open=$('#trace').classList.toggle('open');$('#traceToggle').textContent=open?'收起解析':'展开解析'};
+$$('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
+$$('[data-answer]').forEach(b=>b.onclick=()=>{const correct=b.dataset.answer==='B';$$('[data-answer]').forEach(x=>x.classList.toggle('active',x===b));$('#answerResult').textContent=correct?'对。本页展示的是有限世界里的语言、场景、行动和上下文联系，不是无边界的人类式理解。':'从几块积木的演示，不能推出所有语言都被理解。请观察系统依赖哪些预设规则，以及它在哪里明确说“不知道”。';$('#answerResult').className='status '+(correct?'good':'warn')});
+$('#saveButton').onclick=()=>{const note=$('#noteText').value.trim();if(!note){toast('先写下一句你的观察');$('#noteText').focus();return}versions.unshift({time:formatTime(),note,count:history.length});$('#versions').innerHTML=versions.map(v=>`<div class="version"><b>${v.time}</b><span class="sub"> · 对话${v.count}条</span><p>${esc(v.note)}</p></div>`).join('');toast('观察已保存在当前页面')};
+$('#exportButton').onclick=exportNotes;
+$('#openGuide').onclick=openModal;$('.modal .close').onclick=closeModal;$('.close-action').onclick=closeModal;$('#guideModal').onclick=e=>{if(e.target===$('#guideModal'))closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#guideModal').classList.contains('open'))closeModal();if(e.key==='Escape'&&pending)cancelClarification()});
+$('#flowGo').onclick=()=>{const f=guide[flowIndex];if(f.target==='#tab-history'){switchMode('history');return}switchMode('experiment');if(f.command){$('#commandInput').value=f.command;setTimeout(()=>{const e=$(f.target),r=e.getBoundingClientRect(),h=$('#flowGuide').offsetHeight;window.scrollTo({top:window.scrollY+r.top-Math.max(25,window.innerHeight-h-r.height-45),behavior:'smooth'});e.classList.add('guide-focus');setTimeout(()=>e.classList.remove('guide-focus'),1800)},180)}};
+$('#flowDone').onclick=()=>{flowIndex=flowIndex===3?0:flowIndex+1;renderFlow();$('#flowGo').click()};$('#flowPrev').onclick=()=>{flowIndex=Math.max(0,flowIndex-1);renderFlow()};
+$('#flowToggle').onclick=()=>{const f=$('#flowGuide');if(window.innerWidth<=550){f.classList.toggle('expanded');$('#flowToggle').textContent=f.classList.contains('expanded')?'收起详细提示':'展开详细提示'}else{f.classList.toggle('collapsed');$('#flowToggle').textContent=f.classList.contains('collapsed')?'展开操作提示':'收起提示'}};
+$('#flowFree').onclick=()=>{$('#flowGuide').classList.add('collapsed');$('#flowToggle').textContent='展开操作提示'};
+renderFlow();showTrace('找到词语','对照场景','检查并执行');render();
+</script>
+</body>
+</html>

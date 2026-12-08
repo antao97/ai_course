@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Theseus · 经历怎样改变下一次行动</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--navy:#29375f;--gold:#aa7827;--ink:#252d3d;--muted:#667085;--paper:#f5f6f8;--line:#dce0e8;--blue:#e9edf5;--green:#28664d;--red:#ad473e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:5px;padding:10px 17px}button:hover:not(:disabled){background:var(--blue)}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c99c50;outline-offset:3px}.primary{background:var(--navy);color:white;border-color:var(--navy)}.primary:hover:not(:disabled){background:#40517e}.gold{background:#f5ebd6;border-color:#c8a66b;color:#704f16}.text{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--navy);padding:5px}.top{background:var(--navy);color:#fff;padding:23px max(24px,calc((100vw - 1200px)/2));display:flex;gap:30px;align-items:center}.brand{font:30px "Songti SC","STSong",serif}.top small{color:#c5cee0;font-size:13px}.grow{flex:1}.ghost{background:#ffffff10;color:white;border-color:#7887a9}.wrap{max-width:1200px;margin:auto;padding:28px 24px 240px}h1{font:600 36px/1.3 "Songti SC","STSong",serif;color:var(--navy);margin:0 0 12px}h2{font-size:21px;color:var(--navy);margin:0 0 14px}h3{font-size:16px;color:var(--navy)}p{margin-top:0}.intro{max-width:880px;color:#556174;font-size:16px}.sub{color:var(--muted);font-size:13px}.small{font-size:12px}.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;margin:18px 0}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.badge{border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;color:var(--muted)}.badge.blue{background:var(--blue);color:var(--navy)}.badge.good{background:#e4f1e8;color:var(--green)}.badge.bad{background:#f9e7e3;color:var(--red)}textarea{border:1px solid var(--line);border-radius:4px;padding:10px;background:#fff;min-height:42px;color:var(--ink);width:100%;resize:vertical}.status{border-left:3px solid var(--navy);background:var(--blue);padding:13px 16px;margin:16px 0;font-size:15px}.status.good{border-color:var(--green);background:#ebf3ed}.status.warn{border-color:var(--red);background:#fbece9}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.7fr);gap:22px}.tab-row{display:flex;gap:0;border-bottom:1px solid var(--line);margin:20px 0;overflow-x:auto}.tab-row button{border:0;border-radius:0;background:none;padding:11px 18px;color:var(--muted);white-space:nowrap}.tab-row button.active{color:var(--navy);font-weight:600;box-shadow:inset 0 -3px var(--gold)}.mode-panel{display:none}.mode-panel.active{display:block}.maze-shell{background:#f0f2f6;border:1px solid var(--line);border-radius:6px;padding:14px}.maze-svg{display:block;width:100%;height:auto}.maze-note{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:9px}.legend{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}.metric{font:36px "Songti SC","STSong",serif;color:var(--navy)}.metrics{display:flex;gap:25px;margin:14px 0;flex-wrap:wrap}.metrics small{font-size:12px;display:block;color:var(--muted)}.memory-card{border:1px solid #b7bfd0;background:var(--blue);border-radius:6px;padding:15px;margin:15px 0}.memory-card.good{background:#e4f1e8;border-color:#a3c5ad}.path-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.path-step{background:#fff;border:1px solid #c7cfdd;padding:2px 7px;border-radius:3px;font-size:12px;color:var(--navy)}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.run-record{border:1px solid var(--line);border-radius:6px;padding:14px}.run-record strong{display:block;font:32px "Songti SC","STSong",serif;color:var(--navy)}.run-record.latest{border-color:#c8a66b;background:#fcf8ed}.history-figure{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}.history-figure img{width:100%;display:block;border-radius:5px}.caption{font-size:12px;color:var(--muted);margin-top:8px}.question{background:#fcf8ed;border:1px solid #dec89e;border-radius:6px;padding:18px;margin-top:18px}.question p{color:var(--navy);font-size:17px;margin-bottom:8px}.version{border:1px solid var(--line);border-radius:5px;padding:12px;margin:10px 0}.version b{color:var(--navy)}.sources{font-size:13px}.sources li{margin:9px 0}a{color:var(--navy);text-underline-offset:3px;overflow-wrap:anywhere}.modal-back{position:fixed;inset:0;background:#17223b88;display:none;align-items:center;justify-content:center;padding:22px;z-index:12}.modal-back.open{display:flex}.modal{background:var(--paper);padding:27px;border-radius:9px;max-width:700px;width:100%;max-height:90vh;overflow:auto}.modal h2{font:27px "Songti SC","STSong",serif}.modal .close{float:right;border:0;background:none;font-size:23px;padding:0;min-height:30px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:6px;padding:11px 20px;display:none;z-index:15;max-width:90%;font-size:13px}.toast.show{display:block}.guide-focus{outline:4px solid var(--gold)!important;outline-offset:5px;box-shadow:0 0 0 10px #aa78272a;scroll-margin-bottom:310px;scroll-margin-top:30px}.flow{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:10;margin:0;width:min(1050px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;background:#fff;border:1px solid #b7bfd0;border-radius:8px;box-shadow:0 5px 25px #25315318;padding:16px 19px}.flow-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.flow-top b{color:var(--navy)}.flow-round{font-size:12px;color:var(--gold);font-weight:600}.flow-step{margin:8px 0;font-size:15px;color:var(--navy);font-weight:600}.flow-detail{font-size:13px;line-height:1.8;color:#4f5c70;margin:5px 0}.flow-observe{font-size:13px;background:var(--blue);padding:10px 12px;border-radius:4px;margin:10px 0}.flow-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:10px}.flow-actions button{min-height:36px;padding:6px 12px;font-size:13px}.flow.collapsed .flow-step,.flow.collapsed .flow-detail,.flow.collapsed .flow-observe,.flow.collapsed .flow-actions .flow-nav{display:none}.flow.collapsed{padding:9px 15px;max-width:360px;left:auto;right:24px;transform:none}.notice{font-size:13px;background:#fcf8ed;border:1px solid #dec89e;padding:12px 15px;border-radius:5px}.divider{height:1px;background:var(--line);margin:18px 0}.answer-btn.active{background:var(--blue);border-color:var(--navy)}
+@media(max-width:900px){.layout,.history-figure{grid-template-columns:1fr}}
+@media(max-width:550px){h1{font-size:30px}.brand{font-size:25px}.top{padding:18px;gap:15px}.top small{display:none}.wrap{padding:20px 14px 240px}.panel{padding:16px}.metrics{gap:18px}.metric{font-size:28px}.comparison{grid-template-columns:1fr}.maze-shell{padding:6px}.flow{bottom:8px;padding:12px 14px;width:calc(100vw - 20px);max-height:48vh}.flow:not(.expanded) .flow-detail,.flow:not(.expanded) .flow-observe{display:none}.flow:not(.expanded) .flow-step{font-size:13px;margin:6px 0}.flow:not(.expanded) .flow-actions{margin-top:4px}.flow:not(.expanded) .flow-actions button{min-height:32px;padding:5px 8px}.flow-detail{font-size:12px}.flow-actions button{font-size:12px}.flow.collapsed{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<header class="top"><div class="brand">Theseus</div><small>经历留下记录，下一次行动因此不同</small><div class="grow"></div><button class="ghost" id="openGuide">使用提示</button></header>
+<main class="wrap"><h1>一只木鼠，怎样“记住”走过的路？</h1><p class="intro">1950年前后，香农与贝蒂·香农制作了Theseus迷宫装置。木鼠由下方的电磁铁带动，继电器保存探索路径。第一次要找路；走过一次以后，下一次就能利用留下的记录。学习在这里不是一句赞美，而是一个可以观察的变化。</p>
+<div class="notice"><b>只看一个问题：</b>同样的起点和目标，为什么第二次不必重新探索？本页用简化迷宫说明这个原理，不复刻原装置的迷宫、继电器接线或运动方式。</div>
+<div class="tab-row"><button class="active" data-mode="experiment">走一次，再走一次</button><button data-mode="history">看看真实装置</button><button data-mode="notes">我的观察</button></div>
+<section class="mode-panel active" id="mode-experiment"><div class="layout"><div class="panel"><div class="row spread"><div><span class="sub">起点在左下，目标在右上；深色实线是墙，没有线的缺口可以通行</span><h2 id="mazeTitle" style="margin:4px 0">第一次：机器还不认识这条路</h2></div><span class="badge" id="phaseBadge">等待第一次探索</span></div>
+<div class="maze-shell"><svg id="maze" class="maze-svg" viewBox="0 0 600 480" role="img" aria-label="三列四行的教学迷宫，木鼠从左下方出发，目标在右上方"></svg><noscript><p class="status warn">请启用浏览器的 JavaScript，以显示并操作迷宫。</p></noscript><div class="maze-note"><span><i class="legend" style="background:#dce4f2"></i>探索时到过的地方</span><span><i class="legend" style="background:#b58a3d"></i>保存的走通路线</span><span><i class="legend" style="background:#ad473e"></i>红色新墙／绿色标记的新通道</span></div></div>
+<div class="row" style="margin-top:16px"><button class="primary" id="exploreButton">开始第一次探索</button><button class="gold" id="reuseButton" disabled>利用保存的路线，再走一次</button><button id="changeButton">改变迷宫的通道</button><button id="resetButton">重置迷宫与记忆</button></div>
+<p class="sub" style="margin:10px 0 0">探索中可暂停、重新开始或改图；改图后请再点“利用保存的路线”，小鼠会在新墙前发现旧路线失效，再重新探索。</p>
+<div class="status" id="machineMessage" role="status">点“开始第一次探索”。你可以看它走进岔路、退回来，再继续找路。</div>
+<details open><summary><b>探索速度与手动控制</b></summary><div class="row" style="margin-top:12px"><button id="stepButton">探索一步</button><button id="finishButton">看完剩下的探索</button><button id="pauseButton" disabled>暂停</button></div><p class="sub" style="margin:10px 0 0">暂停后可继续播放，或逐格查看；切换页面会暂停，不会丢失已走的路径。</p></details></div>
+<aside><div class="panel"><h2>机器留下了什么</h2><div class="memory-card" id="memoryCard"><b id="memoryTitle">还没有走通的路</b><p class="sub" id="memoryText">第一次探索还没有完成，机器没有可复用的路线。</p><div class="path-list" id="pathList"></div></div><div class="metrics"><div><span class="metric" id="visitCount">0</span><small>本次走过的格子</small></div><div><span class="metric" id="backCount">0</span><small>退回的次数</small></div></div><p class="sub" id="memoryHint">“记住”不是木鼠有了人的想法，而是装置保存了路径，后来还能使用。</p></div><div class="panel"><h2>第一次与第二次</h2><div class="comparison"><div class="run-record" id="firstRecord"><span class="sub">第一次探索</span><strong id="firstSteps">—</strong><span class="sub">走过的步数</span></div><div class="run-record" id="secondRecord"><span class="sub">利用路线以后</span><strong id="secondSteps">—</strong><span class="sub">走过的步数</span></div></div><p class="sub" id="comparisonText">完成两次以后，比较它们少了哪些不必要的尝试。</p><button id="clearMemory" disabled>只清除路线记录</button><p class="sub">清除以后，迷宫不变，但下一次又要重新探索。</p></div></aside></div>
+<div class="panel"><h2>这为什么可以叫“学习”？（可选展开）</h2><details><summary><b>把“学习”拆成三件可以观察的事</b></summary><p>环境提供通道和目标；经历以路径记录的形式留下；下一次行为因为这份记录而不同。这就是本页所说的学习。</p><p>本页在第一次走通后保存一条不再绕回同一格的路线，略去走回头路的部分，以便突出“经历改变后续行为”。原装置由继电器保存路径，这里不复刻继电器的具体连接和原机的搜索过程。</p><p>换成另一套迷宫，旧记录可能失效。它不表示木鼠理解了迷宫的意义，更不表示它具有人的空间体验。</p></details></div></section>
+<section class="mode-panel" id="mode-history"><h2>木鼠只是整套装置看得见的一部分</h2><p class="intro">上面的木鼠没有神经和感觉器官。运动由迷宫下方的机构控制，经历由装置保存。观察它时，要把木鼠和控制机构当作一个整体。</p><div class="panel history-figure"><img src="assets/theseus_shannon.jpg" alt="Theseus迷宫中的木鼠和下方的控制机构"><div><h2>Theseus迷宫与控制机构</h2><p>这套装置于1950年前后由克劳德·香农与贝蒂·香农制作。课件将它作为早期学习行为的直观例子：第一次找路，下一次利用保存的路径；环境改变，旧经验可能失效。</p><p>它的能力非常有限，却非常具体。我们不必把它夸大为“机器已经会思考”，也不应因此否认它确实展示了一种学习过程。</p><p class="caption">图片沿用课程已有素材：Theseus迷宫与下面的控制机构，1950年制作；MIT Museum藏；Nickknack00 / Wikimedia Commons，CC BY 4.0（依课件记录）。</p></div></div>
+<div class="panel"><h2>历史影像：Theseus怎样在迷宫中移动</h2><p>这段贝尔实验室早期演示呈现木鼠的实际运动。观看时请注意：木鼠本身没有神经和感觉器官，移动与路径保存属于整套装置。</p><video controls preload="metadata" style="width:100%;border-radius:5px;background:#17223b" src="assets/theseus_demo.mp4">浏览器无法播放时，可直接打开同目录assets中的视频文件。</video><p class="sub">课程本地中文字幕校订版。原始发布：<a href="https://www.youtube.com/watch?v=_9_AEVQ_p74" target="_blank" rel="noopener noreferrer">Claude Shannon demonstrates “Theseus” Machine Learning @ Bell Labs</a>。本地视频用于课堂观察，不把后来的上传日期当作装置制作年份。</p></div></section>
+<section class="mode-panel" id="mode-notes"><h2>用一句话说清“学习发生在哪里”</h2><p class="intro">不必复述迷宫有几格。试着说清楚：第一次和第二次相比，什么被保留下来，行为怎样改变？</p><div class="layout"><div><div class="panel"><h3>先选一个更接近本页的判断</h3><div class="row"><button class="answer-btn" data-answer="A">木鼠像人一样理解了迷宫</button><button class="answer-btn" data-answer="B">装置保存路径，后续行为因此改变</button></div><div class="status" id="answerResult">选择以后，再写下自己的观察。</div><label for="noteText">我的观察</label><textarea id="noteText" rows="4" placeholder="例如：第二次没有重新走那些岔路，因为第一次的成功路径已经被保存下来。"></textarea><div class="row" style="margin-top:14px"><button class="primary" id="saveButton">保存观察与实验记录</button><button id="exportButton">导出实验记录</button></div></div></div><div class="panel"><h3>保存的版本</h3><div id="versions"><p class="sub">还没有保存。完成两次行走后，留下你的发现。</p></div><p class="sub">版本只保留在当前打开的页面里；导出后可在关闭页面后继续查看。</p></div></div></section>
+<section class="panel sources"><h2>史料与模拟说明</h2><ul><li>装置史实与图片来源依课程讲稿：Claude Shannon与Betty Shannon，Theseus，约1950年；MIT Museum藏。图片：<a href="https://commons.wikimedia.org/wiki/File:Theseus_Maze.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons：Theseus迷宫照片索引</a>。</li><li>本页使用三列四行的简化迷宫。探索、路径保存与改图是教学模型，不是原始装置的程序或硬件复原；“记住”指可利用的路径记录，不是人的记忆体验。</li></ul></section></main>
+<aside class="flow collapsed" id="flowGuide"><div class="flow-top"><div><span class="flow-round" id="flowRound"></span><b id="flowExperiment"></b></div><button class="text" id="flowToggle">收起提示</button></div><div class="flow-step" id="flowStep"></div><div class="flow-detail" id="flowDetail"></div><div class="flow-observe" id="flowObserve"></div><div class="flow-actions"><button class="primary" id="flowGo">带我去</button><button class="flow-nav" id="flowDone">完成，进入下一轮</button><button class="flow-nav" id="flowPrev">上一轮</button><button class="text flow-nav" id="flowFree">跳过引导，自由实验</button></div></aside>
+<div class="modal-back" id="guideModal"><div class="modal"><button class="close" aria-label="关闭">×</button><h2>三个小实验，看见一次学习</h2><p>先让机器第一次找路，再让它利用保存的路线走一次，最后改变迷宫的通道。</p><p>不用编程，不用逐格点击。你可以自动播放，只需要比较：第一次和第二次，什么改变了？</p><button class="primary close-action">开始实验</button></div></div><div class="toast" id="toast"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=3,M=4,START=9,GOAL=2;
+const baseEdges=[[9,10],[10,11],[11,8],[9,6],[6,7],[7,8],[8,5],[6,3],[3,0],[0,1],[1,4],[4,5],[5,2],[1,2]];
+let edges=[],walls=new Set(),changedEdges=new Set(),changed=false;
+let current=START,path=[START],visited=new Set([START]),steps=0,backs=0;
+let savedPath=[],runHistory=[],versions=[],mode='idle',resumeMode='explore';
+let timer=null,replayIndex=0,blocked=false,blockedAt=null,lastAction='explore',flowIndex=0;
+function rc(i){return[Math.floor(i/N),i%N]}
+function between(a,b){return[a,b].sort((x,y)=>x-y).join('-')}
+function neighbours(i){return edges.filter(e=>e.includes(i)).map(e=>e[0]===i?e[1]:e[0]).filter(j=>!walls.has(between(i,j)))}
+function buildMaze(){edges=baseEdges.map(e=>[...e]);walls=new Set([between(11,8),between(8,5),between(5,2)]);changedEdges=new Set()}
+function delay(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?65:420}
+function toast(text){const e=$('#toast');e.textContent=text;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2800)}
+function stop(){clearInterval(timer);timer=null}
+function clearRun(){
+ stop();current=START;path=[START];visited=new Set([START]);steps=0;backs=0;
+ mode='idle';resumeMode='explore';replayIndex=0;blocked=false;blockedAt=null;
+}
+function advance(){
+ if(mode==='done')return;
+ if(mode==='paused')mode=resumeMode;
+ if(mode==='idle')mode=lastAction==='reuse'&&savedPath.length?'replay':'explore';
+ if(mode==='blocked')mode='recover';
+ if(mode==='explore'||mode==='recover'){
+  blocked=false;blockedAt=null;  const options=neighbours(current).filter(i=>!visited.has(i));
+  if(options.length){
+   current=options[0];path.push(current);visited.add(current);steps++;
+  }else if(path.length>1){
+   path.pop();current=path[path.length-1];steps++;backs++;
+  }else{
+   mode='paused';resumeMode='explore';stop();
+   $('#machineMessage').textContent='当前迷宫没有到达目标的通道，请恢复初始迷宫。';
+   $('#machineMessage').className='status warn';return;
+  }
+  if(current===GOAL){
+   savedPath=[...path];runHistory.push({kind:'explore',steps,backs,changed});mode='done';blocked=false;stop();
+  }
+ }else if(mode==='replay'){
+  const next=savedPath[replayIndex+1];
+  if(next===undefined){
+   runHistory.push({kind:'reuse',steps,backs:0,changed});mode='done';stop();
+  }else if(!neighbours(current).includes(next)){
+   // 界面只改墙，不提前通知小鼠。走到这里才检查旧记录的下一段。
+   blocked=true;blockedAt=next;path=path.slice(0,replayIndex+1);
+   // 保留墙前的发现状态一帧，下一步自动进入恢复探索。
+   mode='recover';resumeMode='recover';
+  }else{
+   replayIndex++;current=next;path.push(current);visited.add(current);steps++;
+   if(current===GOAL){runHistory.push({kind:'reuse',steps,backs:0,changed});mode='done';stop()}
+  }
+ }
+ render();
+}
+function startPlayback(){
+ if(mode==='done')return;
+ stop();
+ if(mode==='paused')mode=resumeMode;
+ if(mode==='idle')mode=lastAction==='reuse'&&savedPath.length?'replay':'explore';
+ if(mode==='blocked')mode='recover';
+ timer=setInterval(advance,delay());render();
+}
+function startExplore(){
+ if(mode==='blocked'){startPlayback();return}
+ lastAction='explore';clearRun();startPlayback();
+}
+function startReuse(){
+ if(!savedPath.length){toast('请先完成一次探索，再使用保存的路线。');return}
+ lastAction='reuse';clearRun();startPlayback();
+}
+function stepOnce(){
+ if(mode==='done'){toast('这一轮已经到达目标。');return}
+ stop();if(mode==='paused')mode=resumeMode;advance();
+ if(mode!=='done'&&mode!=='blocked'){resumeMode=mode;mode='paused';render()}
+}
+function finishRun(){
+ stop();if(mode==='done'){toast('这一轮已经到达目标。');return}
+ if(mode==='paused')mode=resumeMode;
+ let n=0;while(mode!=='done'&&n<100){advance();n++}render();
+}
+function togglePause(){
+ if(timer){resumeMode=mode;stop();mode='paused';render()}
+ else if(mode!=='done')startPlayback();
+}
+function changeMaze(){
+ stop();clearRun();edges=baseEdges.map(e=>[...e]);
+ if(changed){
+  walls=new Set([between(11,8),between(8,5),between(5,2)]);
+  changed=false;changedEdges=new Set();savedPath=[];runHistory=[];
+  toast('已恢复初始迷宫，并清除另一版迷宫的路线。');
+ }else{
+  // 封住旧路线在中部向上的一段，打开右侧的绕行主通道。
+  walls=new Set([between(6,3)]);
+  changed=true;changedEdges=new Set([between(6,3),between(11,8),between(8,5),between(5,2)]);
+  toast(savedPath.length?'主通道已改变。小鼠仍保留旧路线，请让它再走一次。':'中部主通道已改变，右侧绕行通道已打开。');
+ }
+ lastAction='explore';render();
+}
+function resetAll(){stop();buildMaze();savedPath=[];runHistory=[];changed=false;lastAction='explore';clearRun();render()}
+function clearMemory(){savedPath=[];lastAction='explore';clearRun();render();toast('已清除路线记录，迷宫通道保持不变。')}
+function drawMaze(){
+ const cw=180,ch=104,ox=25,oy=34;
+ const center=i=>{const[r,c]=rc(i);return[ox+c*cw+cw/2,oy+r*ch+ch/2]};
+ let svg='<rect width="600" height="480" fill="#f0f2f6"/>';
+ for(let i=0;i<N*M;i++){
+  const[r,c]=rc(i),x=ox+c*cw,y=oy+r*ch;
+  const fill=savedPath.includes(i)?'#ead9b7':visited.has(i)?'#dce4f2':'#fff';
+  svg+=`<rect data-cell="${i}" x="${x+3}" y="${y+3}" width="${cw-6}" height="${ch-6}" rx="5" fill="${fill}"/>`;
+  if(i===GOAL)svg+=`<circle cx="${x+cw/2}" cy="${y+ch/2}" r="21" fill="#e4f1e8" stroke="#28664d" stroke-width="2"/><text x="${x+cw/2}" y="${y+ch/2+6}" text-anchor="middle" fill="#28664d" font-size="17">目标</text>`;
+  if(i===START)svg+=`<text x="${x+14}" y="${y+ch-14}" fill="#667085" font-size="13">起点</text>`;
+ }
+ const addWall=(key,x1,y1,x2,y2)=>{
+  const isNew=changedEdges.has(key)&&walls.has(key);
+  svg+=`<path data-wall="${key}" d="M${x1},${y1} L${x2},${y2}" fill="none" stroke="${isNew?'#ad473e':'#46566f'}" stroke-width="${isNew?9:7}" stroke-linecap="square"/>`;
+ };
+ addWall('outer-top',ox,oy,ox+N*cw,oy);addWall('outer-right',ox+N*cw,oy,ox+N*cw,oy+M*ch);
+ addWall('outer-bottom',ox+N*cw,oy+M*ch,ox,oy+M*ch);addWall('outer-left',ox,oy+M*ch,ox,oy);
+ for(let r=0;r<M;r++)for(let c=0;c<N-1;c++){
+  const a=r*N+c,b=a+1,key=between(a,b);
+  if(!edges.some(e=>between(...e)===key)||walls.has(key)){
+   const x=ox+(c+1)*cw,y=oy+r*ch;addWall(key,x,y,x,y+ch);
+  }
+ }
+ for(let r=0;r<M-1;r++)for(let c=0;c<N;c++){
+  const a=r*N+c,b=a+N,key=between(a,b);
+  if(!edges.some(e=>between(...e)===key)||walls.has(key)){
+   const x=ox+c*cw,y=oy+(r+1)*ch;addWall(key,x,y,x+cw,y);
+  }
+ }
+ if(savedPath.length){
+  const points=savedPath.map(i=>center(i).join(',')).join(' ');
+  svg+=`<polyline id="savedRoute" points="${points}" fill="none" stroke="#b58a3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 9" opacity=".8"/>`;
+ }
+ if(blocked&&blockedAt!==null){
+  const[x,y]=center(current);svg+=`<circle cx="${x}" cy="${y}" r="29" fill="none" stroke="#ad473e" stroke-width="4"/>`;
+ }
+ const[x,y]=center(current);
+ svg+=`<ellipse cx="${x}" cy="${y+13}" rx="22" ry="6" fill="#29375f" opacity=".12"/><g id="mouse" transform="translate(${x},${y})"><ellipse cx="0" cy="0" rx="20" ry="14" fill="#29375f"/><circle cx="16" cy="-9" r="10" fill="#29375f"/><circle cx="19" cy="-15" r="4" fill="#29375f"/><circle cx="21" cy="-10" r="1.7" fill="#fff"/><path d="M-19,-1 Q-34,-11 -30,-19" stroke="#29375f" fill="none" stroke-width="3" stroke-linecap="round"/></g>`;
+ $('#maze').innerHTML=svg;
+}
+function render(){
+ drawMaze();
+ const running=!!timer,finished=mode==='done'?runHistory.at(-1):null;
+ $('#mazeTitle').textContent=blocked?'旧路线被新墙挡住：需要重新探索':running&&mode==='replay'?'第二次：沿保存路线行走':finished?.kind==='reuse'?'第二次已到目标：路线记录发挥了作用':finished?.kind==='explore'?'已找到目标：路线已经留下记录':changed?'通道已改变：小鼠还不知道':'第一次：机器还不认识这条路';
+ $('#phaseBadge').textContent=blocked?'发现旧路线失效':mode==='paused'?'已暂停':running?(mode==='replay'?'正在使用路径记录':'正在探索'):finished?'已到达目标':changed?'环境已改变':'等待探索';
+ $('#phaseBadge').className='badge '+(finished?'good':blocked||changed?'bad':'');
+ $('#visitCount').textContent=steps;$('#backCount').textContent=backs;
+ $('#memoryTitle').textContent=savedPath.length?(blocked?'旧路线已在墙前失效':`保存了一条${savedPath.length-1}步的路线`):'还没有走通的路';
+ $('#memoryText').textContent=savedPath.length?(blocked?'小鼠直到走到新墙前，才发现这段旧记录不能使用。继续播放，从受阻处探索。':changed?'小鼠不知道地图变了。请让它沿保存路线再走一次，观察它在哪里发现墙。':'这份记录会在下一次行走时被使用，不必重新尝试所有岔路。'):'第一次探索还没有完成，机器没有可复用的路线。';
+ $('#memoryCard').className='memory-card'+(savedPath.length&&!blocked?' good':'');
+ $('#pathList').innerHTML=savedPath.map((i,n)=>`<span class="path-step">${n+1}</span>`).join('');
+ const first=runHistory.find(r=>r.kind==='explore'&&!r.changed),second=finished?.kind==='reuse'?finished:null;
+ $('#firstSteps').textContent=first?first.steps:'—';$('#secondSteps').textContent=second?second.steps:'—';
+ $('#comparisonText').textContent=second&&first?`第一次走了${first.steps}步，第二次利用记录走了${second.steps}步。环境没有变，路径记录改变了后续行为。`:first?'第一次已经留下路线。点“利用保存的路线，再走一次”，比较第二次少了哪些尝试。':'完成两次以后，比较它们少了哪些不必要的尝试。';
+ $('#exploreButton').textContent=blocked?'从受阻处继续探索':running&&mode!=='replay'?'重新开始本次探索':changed?'在当前迷宫里重新探索':savedPath.length?'从头再探索一次':'开始第一次探索';
+ $('#reuseButton').disabled=!savedPath.length;
+ $('#changeButton').disabled=false;$('#changeButton').textContent=changed?'恢复初始迷宫':'改变迷宫的通道';
+ $('#clearMemory').disabled=!savedPath.length;
+ $('#pauseButton').disabled=mode==='idle'||finished;$('#pauseButton').textContent=running?'暂停':'继续播放';
+ $('#stepButton').disabled=finished;$('#finishButton').disabled=finished;
+ let message='点“开始第一次探索”，观察木鼠沿真实通道前进、走进岔路再退回。';
+ if(blocked)message='小鼠没有提前知道改图。它仍按旧路线走，直到新墙挡住下一段，才发现记录失效；请继续播放，从受阻处探索其他通道。';
+ else if(mode==='paused')message='已暂停。点“继续播放”接着走；也可以逐格探索或看完剩下的过程。';
+ else if(finished?.kind==='reuse')message='第二次已到目标。相同迷宫里，路径记录让后续行为与第一次不同。';
+ else if(finished)message=changed?'经过受阻和重新探索，已保存当前迷宫的新路线。':'第一次已走通，成功路线已经保存。现在点“利用保存的路线，再走一次”。';
+ else if(running&&mode==='replay')message='小鼠正在按保存的路线行动。若环境没变，它会直接到达目标。';
+ else if(running)message=backs?'刚才这条路走不通，小鼠退回再试。走过的过程会留下记录。':'小鼠正在探索。浅蓝色是到过的地方，退回也是寻找路径的一部分。';
+ else if(changed)message=savedPath.length?'人看见通道变了，但小鼠仍只保存着旧路线。请点“利用保存的路线，再走一次”，看它在哪里遇到新墙。':'通道已改变，但还没有可复用的路线。请在当前迷宫里探索。';
+ else if(!savedPath.length&&runHistory.length)message='路线记录已被清除，但迷宫没有改变。下一次仍需重新探索。';
+ $('#machineMessage').textContent=message;$('#machineMessage').className='status '+(finished?'good':blocked||changed?'warn':'');
+}
+function switchMode(tab){
+ if(timer){resumeMode=mode;stop();mode='paused';render()}
+ $$('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===tab));
+ $$('.mode-panel').forEach(p=>p.classList.toggle('active',p.id==='mode-'+tab));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
+$('#exploreButton').onclick=startExplore;$('#reuseButton').onclick=startReuse;
+$('#changeButton').onclick=changeMaze;$('#resetButton').onclick=resetAll;$('#clearMemory').onclick=clearMemory;
+$('#stepButton').onclick=stepOnce;$('#finishButton').onclick=finishRun;$('#pauseButton').onclick=togglePause;
+$$('[data-answer]').forEach(b=>b.onclick=()=>{
+ const correct=b.dataset.answer==='B';$$('[data-answer]').forEach(x=>x.classList.toggle('active',x===b));
+ $('#answerResult').textContent=correct?'对。学习发生在装置保存的经历与后续行为之间，不需要先假设木鼠有人的理解。':'本页不能证明木鼠像人一样理解迷宫。可以观察到的，是装置保存路径，后续行为因此不同。';
+ $('#answerResult').className='status'+(correct?' good':' warn');
+});
+function renderVersions(){$('#versions').innerHTML=versions.length?versions.map(v=>`<div class="version"><b>${esc(v.name)}</b><p class="sub">${esc(v.note||'没有填写观察')}</p><p class="small">${v.summary}</p></div>`).join(''):'<p class="sub">还没有保存。完成两次行走后，留下你的发现。</p>'}
+$('#saveButton').onclick=()=>{
+ const first=runHistory.find(r=>r.kind==='explore'&&!r.changed),second=[...runHistory].reverse().find(r=>r.kind==='reuse');
+ versions.push({name:`观察 ${versions.length+1}`,note:$('#noteText').value.trim(),summary:first?`第一次${first.steps}步；${second?`第二次${second.steps}步`:'尚未进行第二次'}；${changed?'迷宫已改变':'迷宫未改变'}`:'尚未完成探索'});
+ renderVersions();toast('已保存观察与本次比较。');
+};
+$('#exportButton').onclick=()=>{
+ const lines=['Theseus迷宫：经历怎样改变下一次行动','','本页是简化教学模型，不是原始装置的复刻。','','实验记录：',...runHistory.map(r=>`${r.kind==='explore'?'探索':'利用路径'}：${r.steps}步，退回${r.backs}次${r.changed?'（改图后）':''}`),'','我的观察：',$('#noteText').value||'未填写','','保存的版本：',...versions.map(v=>`${v.name}：${v.note}（${v.summary}）`)];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='我的Theseus迷宫实验.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+const guide=[
+ {title:'第一轮：让机器第一次找路',detail:'点【开始第一次探索】，等待木鼠到达右上角。看它经过岔路和退回，不需要逐格点击。',observe:'按固定顺序尝试，找到目标就停止，不遍历所有未用到的岔路。',go:'experiment',target:'#exploreButton'},
+ {title:'第二轮：用保存的路线再走一次',detail:'第一次走通以后，点【利用保存的路线，再走一次】。比较两次的步数。',observe:'迷宫、起点和目标没有变。改变后续行为的，是第一次留下的路径记录。',go:'experiment',target:'#reuseButton'},
+ {title:'第三轮：改变通道，旧路线在哪里失效？',detail:'点【改变迷宫的通道】，再点【利用保存的路线，再走一次】。木鼠不会预先知道改图；它会在新墙前受阻，再继续探索。',observe:'旧记录属于原来的环境。只有走到墙前，才发现这段路线不能使用。',go:'experiment',target:'#changeButton'},
+ {title:'看看真实装置：木鼠不是单独在工作',detail:'进入【看看真实装置】，看木鼠下面的控制机构。运动由装置完成，路径也由装置保存。',observe:'可以承认它展示了一种学习行为，同时不把它说成已经理解迷宫的人造动物。',go:'history',target:'.history-figure'},
+ {title:'最后：留下你的解释',detail:'进入【我的观察】，选择一个更接近实验的判断，再写一句“第一次和第二次有什么不同”。',observe:'说清“经历被保存，后续行为因记录而不同”，比背“机器学习”四个字更重要。',go:'notes',target:'#saveButton'},
+ {title:'自由实验：只清除记录，不改迷宫',detail:'回到实验区，点【只清除路线记录】，再让机器走一次。',observe:'比较“改变环境”和“清除记录”：两者都可能要求重新探索，但原因不同。',go:'experiment',target:'#clearMemory'}
+];
+function renderFlow(){
+ const f=guide[flowIndex];$('#flowRound').textContent=flowIndex<3?`小实验 ${flowIndex+1} / 3　`:'理解与整理　';
+ $('#flowExperiment').textContent='Theseus迷宫';$('#flowStep').textContent=f.title;$('#flowDetail').textContent=f.detail;$('#flowObserve').textContent=f.observe;
+ $('#flowPrev').disabled=flowIndex===0;$('#flowDone').textContent=flowIndex===4?'完成，自由实验':flowIndex===5?'回到第一轮':'完成，进入下一轮';
+ $('#flowToggle').textContent=$('#flowGuide').classList.contains('collapsed')?'展开操作提示':'收起提示';
+}
+$('#flowGo').onclick=()=>{
+ const f=guide[flowIndex];switchMode(f.go);setTimeout(()=>{
+  const e=$(f.target);if(!e)return;
+  const r=e.getBoundingClientRect(),h=$('#flowGuide').offsetHeight,desired=window.innerHeight-h-r.height-45;
+  window.scrollTo({top:window.scrollY+r.top-Math.max(25,desired),behavior:'smooth'});
+  e.classList.add('guide-focus');setTimeout(()=>e.classList.remove('guide-focus'),1800);
+ },180);
+};
+$('#flowDone').onclick=()=>{flowIndex=flowIndex===5?0:Math.min(5,flowIndex+1);renderFlow();$('#flowGo').click()};
+$('#flowPrev').onclick=()=>{flowIndex=Math.max(0,flowIndex-1);renderFlow()};
+$('#flowToggle').onclick=()=>{
+ const f=$('#flowGuide');
+ if(window.innerWidth<=550){
+  if(f.classList.contains('collapsed')){f.classList.remove('collapsed');f.classList.add('expanded')}
+  else if(f.classList.contains('expanded'))f.classList.remove('expanded');else f.classList.add('collapsed');
+  $('#flowToggle').textContent=f.classList.contains('collapsed')?'展开操作提示':f.classList.contains('expanded')?'收起详细提示':'收起提示';
+ }else{f.classList.toggle('collapsed');$('#flowToggle').textContent=f.classList.contains('collapsed')?'展开操作提示':'收起提示'}
+};
+$('#flowFree').onclick=()=>{flowIndex=5;renderFlow();$('#flowGuide').classList.add('collapsed');$('#flowToggle').textContent='展开操作提示'};
+$('#openGuide').onclick=()=>$('#guideModal').classList.add('open');
+$$('.close,.close-action').forEach(b=>b.onclick=()=>$('#guideModal').classList.remove('open'));
+resetAll();renderFlow();
+
+</script>
+</body></html>

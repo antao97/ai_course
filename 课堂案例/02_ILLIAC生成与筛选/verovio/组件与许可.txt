@@ -1,0 +1,17 @@
+Verovio 记谱组件
+
+本案例使用 Verovio 6.4.1，将 MEI 乐谱编码排版为 SVG。
+组件属于 RISM Digital Center / Verovio 项目，作者 Laurent Pugin 等。
+项目主页：https://www.verovio.org/
+源代码：https://github.com/rism-digital/verovio
+NPM 软件包：https://www.npmjs.com/package/verovio/v/6.4.1
+
+本目录文件：
+verovio.js — 官方浏览器单文件发行版 dist/verovio-toolkit-wasm.js，内嵌 WASM 与字体；内容未修改，仅重命名以便离线引用。
+verovio-toolkit.mjs、verovio-module.mjs — 官方发行版的模块版本，本页面未调用。
+package.json、README.md — 官方软件包元数据与使用说明。
+LGPL-3.0.txt、GPL-3.0.txt — GNU Lesser General Public License v3.0 及其引用的 GNU General Public License v3.0。
+
+Verovio 以 LGPL-3.0-only 发布。此组件与本案例的 HTML 分开存放；打开本案例不需要联网，也不需要安装 NPM。未经修改的发行版可从上述项目来源取得，源代码亦可从项目仓库获取。
+
+本案例中的音乐材料、规则参数与概率权重是为理解课程机制而设的简化示例，不是对 ILLIAC Suite 原始程序或原始乐谱的复刻。
