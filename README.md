@@ -59,6 +59,7 @@
 .
 ├── index.html                       # 课程目录（站点首页）
 ├── assets/course.css                # 首页和各讲目录页共用的样式
+├── assets/demo-common.css           # 各案例共用的字体、按钮与手机端适配样式
 ├── 课堂案例/
 │   ├── 第一讲/
 │   │   ├── index.html               # 本讲简介与演示列表

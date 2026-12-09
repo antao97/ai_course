@@ -1,0 +1,568 @@
+/*
+ * 各案例共用的排版收尾。保留案例自己的主题色和布局，只统一
+ * 字体继承、操作控件的尺寸，以及顶部导航和底部引导的适配。
+ * 本文件在各案例原有 <style> 之后加载。
+ */
+
+:root {
+  --ui-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --title-font: "Songti SC", "STSong", serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--ui-font);
+  overflow-wrap: break-word;
+}
+
+button,
+input,
+select,
+textarea,
+.back-to-lecture,
+.tabs,
+.tab-row {
+  font-family: var(--ui-font);
+}
+
+button,
+.back-to-lecture {
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.back-to-lecture {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.top {
+  flex-wrap: wrap;
+}
+
+.top-inner {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+
+.top .brand,
+.top .wordmark {
+  min-width: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.top > .grow,
+.top-inner > .grow {
+  flex: 1 1 20px;
+}
+
+.top .back-to-lecture {
+  margin-left: auto;
+  color: #fff;
+}
+
+.top .back-to-lecture:link,
+.top .back-to-lecture:visited {
+  color: #fff;
+}
+
+.top .back-to-lecture:hover {
+  color: #fff;
+  background: #40517e;
+}
+
+/* ELIZA 保留自己的深绿色顶栏。 */
+.top:has(.wordmark) .back-to-lecture:hover {
+  color: #f3f1e5;
+  background: #315159;
+}
+
+/* 限制媒体、双列卡片和网格子项的最小宽度，防止隐藏标签撑宽手机页面。 */
+img,
+video,
+svg,
+iframe {
+  max-width: 100%;
+}
+
+.layout,
+.history-figure,
+.history-intro,
+.intro-hero,
+.comparison,
+.observation-grid,
+.history-main,
+.history-pair,
+.distinction,
+.rule-grid,
+.topic-visual-layout,
+.topic-detail-grid,
+.archive-feature,
+.listen-console,
+.controls {
+  min-width: 0;
+}
+
+.layout > *,
+.history-figure > *,
+.history-intro > *,
+.intro-hero > *,
+.comparison > *,
+.observation-grid > *,
+.history-main > *,
+.history-pair > *,
+.distinction > *,
+.rule-grid > *,
+.topic-visual-layout > *,
+.topic-detail-grid > *,
+.archive-feature > *,
+.listen-console > * {
+  min-width: 0;
+}
+
+.history-figure img,
+.history-intro img,
+.history-image {
+  width: 100%;
+  height: auto;
+}
+
+.score-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  contain: inline-size;
+}
+
+@media (max-width: 700px) {
+  .history-figure,
+  .history-intro,
+  .intro-hero,
+  .comparison,
+  .topic-visual-layout,
+  .topic-detail-grid,
+  .archive-feature,
+  .listen-console {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter:nth-child(3) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+h1,
+.visual-intro h1 {
+  font-family: var(--title-font);
+  font-size: 36px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+h2,
+h3 {
+  line-height: 1.5;
+}
+
+.intro,
+.intro-text,
+.history-lead {
+  line-height: 1.85;
+}
+
+.sub,
+.small,
+.hint,
+.caption,
+.intro-caption,
+.figure figcaption,
+.photo-credit,
+.person-photo-source {
+  line-height: 1.8;
+}
+
+.divider {
+  height: 1px;
+  margin: 18px 0;
+  background: var(--line);
+}
+
+.row,
+.form-actions,
+.flow-actions,
+.dossier-actions,
+.topic-bottom-actions,
+.listen-actions {
+  row-gap: 10px;
+}
+
+/* 标签、卡片选项保留原布局，但字号与普通按钮一致。 */
+.tabs button,
+.tab-row button,
+.suggestions button,
+.inventory button,
+.clarify button,
+.choices button,
+.task button,
+.note button,
+.listen-actions button,
+.translation-toolbar button,
+.translation-index button,
+.terminal-bar button,
+.paper-footer button,
+.trace-link {
+  min-height: 44px;
+  padding: 9px 16px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.tabs button,
+.tab-row button {
+  white-space: nowrap;
+}
+
+.text,
+.flow .text,
+.flow .flow-text,
+.modal .close,
+.modal .modal-close {
+  min-height: 44px;
+  padding: 9px 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  flex-shrink: 0;
+}
+
+input[type="range"] {
+  min-height: 32px;
+}
+
+::placeholder {
+  opacity: 1;
+}
+
+.badge,
+.tag,
+.source-tag,
+.online-label {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 28px;
+  line-height: 1.6;
+  white-space: normal;
+}
+
+/* 固定底部引导不遮盖最后一屏；折叠后统一靠右。 */
+.wrap,
+main.shell {
+  padding-bottom: 270px;
+}
+
+body:has(> .flow) {
+  padding-bottom: 270px;
+}
+
+.flow {
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+.flow-top {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.flow-top > div {
+  min-width: 0;
+}
+
+.flow-top > button {
+  margin-left: auto;
+}
+
+.flow.collapsed {
+  right: 24px;
+  left: auto;
+  width: auto;
+  max-width: min(380px, calc(100vw - 40px));
+  margin-left: 0;
+  transform: none;
+}
+
+.flow.collapsed .flow-actions {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.flow.collapsed .flow-actions button:not(.flow-nav) {
+  white-space: nowrap;
+}
+
+.toast {
+  bottom: 230px;
+}
+
+@media (min-width: 651px) {
+  /* 目录页使用同样的返回按钮尺寸。 */
+  .top .ghost.back-to-course {
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 650px) {
+  h1,
+  .visual-intro h1 {
+    font-size: 30px;
+    line-height: 1.45;
+  }
+
+  .top {
+    gap: 12px;
+    padding: 16px 15px;
+  }
+
+  .top-inner {
+    gap: 12px;
+    padding: 16px 15px;
+  }
+
+  .top .brand,
+  .top .wordmark {
+    font-size: 25px;
+    line-height: 1.3;
+    letter-spacing: 1px;
+  }
+
+  .top .back-to-lecture {
+    min-height: 44px;
+    padding: 9px 14px;
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  .wrap {
+    padding: 24px 15px 250px;
+  }
+
+  main.shell {
+    padding: 0 15px 250px;
+  }
+
+  body:has(> .flow) {
+    padding-bottom: 250px;
+  }
+
+  .intro-text,
+  .intro p,
+  .history-lead {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .panel,
+  .history-block {
+    padding: 18px;
+  }
+
+  button,
+  .back-to-lecture,
+  .tabs button,
+  .tab-row button,
+  .suggestions button,
+  .inventory button,
+  .clarify button,
+  .choices button,
+  .task button,
+  .note button,
+  .listen-actions button,
+  .translation-toolbar button,
+  .translation-index button,
+  .terminal-bar button,
+  .paper-footer button,
+  .trace-link,
+  .text,
+  .flow .text,
+  .flow .flow-text,
+  .flow-actions button,
+  .flow button {
+    min-height: 44px !important;
+    padding: 9px 12px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .flow-top .text,
+  .flow-top .flow-text {
+    padding: 9px 12px;
+  }
+
+  .tabs,
+  .tab-row {
+    flex-wrap: wrap;
+    gap: 0 18px;
+    overflow-x: visible;
+  }
+
+  .tabs button,
+  .tab-row button {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+  .input-row {
+    flex-wrap: wrap;
+  }
+  .input-row > input {
+    flex: 1 1 180px;
+  }
+
+  .input-row > button {
+    flex-shrink: 0;
+  }
+
+  /* 多个短选项可并排；正文说明较长的卡片允许自然增高。 */
+  .scenario span {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .chapter .chapter-name {
+    font-size: 14px;
+  }
+
+  .chapter .chapter-topic {
+    font-size: 12px;
+  }
+
+  .topic b {
+    font-size: 14px;
+  }
+
+  .topic small {
+    font-size: 12px;
+  }
+
+  .hero-source,
+  .visual-frame figcaption,
+  .figure figcaption,
+  .photo-credit,
+  .person-photo-source,
+  .person-card .role,
+  .tag,
+  .steps,
+  .paper-footer {
+    font-size: 12px;
+  }
+
+  .person-card p,
+  .era-card p {
+    font-size: 13px;
+  }
+
+  .source-tag,
+  .topic .read-mark {
+    font-size: 12px !important;
+  }
+
+  .translation-document[data-mode="both"] .tr-en {
+    font-size: 14px;
+  }
+
+  .flow {
+    bottom: 8px;
+    width: calc(100vw - 20px);
+    max-height: min(52vh, calc(100dvh - 20px));
+    padding: 12px 14px;
+  }
+
+  .flow.collapsed {
+    right: 10px;
+    width: auto;
+    max-width: calc(100vw - 20px);
+    padding: 9px 12px;
+  }
+
+  .flow:not(.collapsed) .flow-actions {
+    margin-top: 8px;
+  }
+
+  .flow-top b,
+  .flow-step,
+  .flow:not(.expanded) .flow-step {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .flow-round,
+  .flow-detail,
+  .flow-observe {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .toast {
+    bottom: 200px;
+  }
+}
+
+@media (max-width: 390px) {
+  .top:has(> .brand) .brand {
+    font-size: 23px;
+  }
+
+  .top > .grow {
+    display: none;
+  }
+
+  .top:has(> .brand) .back-to-lecture {
+    margin-left: auto;
+  }
+
+  .input-row > button {
+    flex: 1 1 auto;
+  }
+
+  .translation-toolbar .row button {
+    flex: 1 1 auto;
+  }
+}
+
+@media print {
+  body,
+  .wrap,
+  main.shell {
+    padding-bottom: 20px;
+  }
+}
