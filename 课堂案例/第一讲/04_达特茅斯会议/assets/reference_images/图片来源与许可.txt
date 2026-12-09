@@ -1,0 +1,47 @@
+达特茅斯会议案例：网络解释图片的来源与许可
+
+说明：以下图片均为公开网络资料，非本页手绘。下载本地用于课堂教学与离线展示。图注明确标示为解释材料，不冒充1955—1956年会议原件或现场。未改变图片内容，仅按网页展示需要采用来源方提供的PNG预览尺寸；IBM 704图片由课程已有原图缩小保存。
+
+1. IBM 704计算机照片（IBM Electronic Data Processing Machine - GPN-2000-001881）
+来源：https://commons.wikimedia.org/wiki/File:IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg
+作者与日期：NASA，1957年3月21日，NACA Langley。
+许可：NASA作品，美国公有领域。不是达特茅斯会议现场。
+本地：ibm704.jpg
+
+2. Parser Flow（典型语言解析流程）
+来源：https://commons.wikimedia.org/wiki/File:Parser_Flow.gif
+作者：DevinCook；2007年上传。
+许可：作者释入公有领域。
+本地：parser_flow.gif
+
+3. Colored neural network（神经网络层级示意）
+来源：https://commons.wikimedia.org/wiki/File:Colored_neural_network.svg
+作者：Glosser.ca，2013年。
+许可：CC BY-SA 3.0；来源与许可页见上述链接。
+本地：neural_network.png（Wikimedia 500px PNG预览）
+
+4. Comparison computational complexity（计算复杂度曲线）
+来源：https://commons.wikimedia.org/wiki/File:Comparison_computational_complexity.svg
+作者：Cmglee。
+许可：CC BY-SA 4.0（亦提供GFDL，本页采用CC BY-SA 4.0）。
+本地：complexity.png（Wikimedia PNG预览）
+
+5. Reinforcement learning diagram（行动—环境反馈示意）
+来源：https://commons.wikimedia.org/wiki/File:Reinforcement_learning_diagram.svg
+作者：Megajuice，2017年。
+许可：CC0。图中含来源页所列Openclipart CC0组件。
+本地：reinforcement_learning.png（Wikimedia PNG预览）
+
+6. Cat-on-mat（经典概念图示例）
+来源：https://commons.wikimedia.org/wiki/File:Cat-on-mat.svg
+作者：Ademoor，2010年。
+许可：作者释入公有领域。
+本地：cat_on_mat.png（Wikimedia PNG预览）
+
+7. MCTS steps（蒙特卡洛树搜索四步骤）
+来源：https://commons.wikimedia.org/wiki/File:MCTS-steps.svg
+作者：Robert Moss，2020年。
+许可：CC BY-SA 4.0。
+本地：mcts.png（Wikimedia PNG预览）
+
+使用边界：这些后来的解释图不是提案原图，也不表示1955年已出现图中全部技术或术语。文字解释和完整译文仍以1955年原始提案为依据。

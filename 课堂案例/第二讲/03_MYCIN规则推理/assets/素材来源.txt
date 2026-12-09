@@ -1,0 +1,21 @@
+MYCIN 规则推理｜案例资源说明
+
+1. mycin_ch05.pdf
+Bruce G. Buchanan、Edward H. Shortliffe 主编，Rule-Based Expert Systems: The MYCIN Experiments of the Stanford Heuristic Programming Project，Addison-Wesley，1984。
+第5章 Details of the Consultation System，Edward H. Shortliffe。章节说明其内容浓缩自1976年 Computer-Based Medical Consultations: MYCIN。
+本文件沿用课程已有史料，共55页。RULE037 位于印刷页第82页，即本地 PDF 第5页。
+
+2. mycin_rule-05.png / mycin_rule037_crop.png
+上述原书第82页的完整扫描图及 RULE037 局部图，沿用课程已有史料。
+
+3. mycin_1988.jpg / mycin_1988_excerpt.mp4 / mycin_1988_excerpt.webm
+Ted Shortliffe，MYCIN Part 1 - November 4, 1988。
+原始发布：https://www.youtube.com/watch?v=a65uwr_O7mM
+影像录制于1988年，2017年上传，不是20世纪70年代的研制现场。
+本地两个视频均为原片10:45—14:21的课堂节选，时长约3分36秒；分别用于常见浏览器播放与不支持H.264时的WebM回退。保留英语原声。
+原视频页：https://www.youtube.com/watch?v=a65uwr_O7mM&t=645s
+
+4. 互动规则说明
+RULE037 的条件、结论与规则CF来自上述原书；页面中文为教学译写。
+“教学规则 A”及“实验室复核”均为本页为演示证据合并而编写的虚构教学内容，不是 MYCIN 原规则，也不是医学建议。
+本案例只演示规则推理，不是原 MYCIN 程序，不用于诊断、检查或治疗。

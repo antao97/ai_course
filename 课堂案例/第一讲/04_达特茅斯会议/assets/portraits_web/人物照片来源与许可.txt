@@ -1,0 +1,56 @@
+达特茅斯会议：人物照片来源与许可说明
+
+本目录 portraits_web 中的人物照片均来自公开人物资料页，非课程十人拼图裁切，非1956年会议合影。下载本地用于课堂识别与离线展示。照片拍摄年份与会议年份不同，不能用来证明当时到场情形。
+
+1. John McCarthy
+本地：mccarthy.jpg
+来源：https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg
+拍摄：2006年5月13日。
+摄影者：Flickr用户null0；原链接 https://www.flickr.com/photos/null0/272015955/
+许可：CC BY-SA 2.0。
+
+2. Marvin Minsky
+本地：minsky.jpg
+来源：https://commons.wikimedia.org/wiki/File:Marvin_Minsky_at_OLPC.jpg
+拍摄：2008年，OLPC办公室访问期间。
+摄影者：Bcjordan（文件页署名Sethwoodworth上传）。
+许可：CC BY 3.0。
+
+3. Claude Shannon
+本地：shannon.jpg
+来源：https://commons.wikimedia.org/wiki/File:ClaudeShannon_MFO3807.jpg
+摄影者：Konrad Jacobs，Mathematisches Forschungsinstitut Oberwolfach (MFO)。
+原始档案：https://opc.mfo.de/detail?photo_id=3807
+许可：CC BY-SA 2.0 Germany，Wikimedia VRT许可记录见文件页。
+说明：常标为1963年照片；文件页的后续编辑日期不作为拍摄年份。
+
+4. Nathaniel Rochester
+本地：rochester.png
+来源：https://en.wikipedia.org/wiki/File:Nathaniel_Rochester_computer_scientist.png
+原始网页所给来源：https://habr.com/ru/companies/itglobalcom/articles/746018/
+作者与拍摄年代：原文件页标为Unknown。
+许可情况：文件页明确标为Non-free historic image / 非自由图片，只提供在该人物条目中的识别用途说明。不得把它标称开放授权；本案例保留该限制说明，供教师课堂识别，另行公开分发前宜重新确认使用条件。
+
+5. Allen Newell
+本地：newell_simon.jpg
+来源：https://commons.wikimedia.org/wiki/File:Herbert_A._Simon_and_Allen_Newell_Chess_Match.jpg
+内容：Herbert A. Simon与Allen Newell下棋，约1958年。
+摄影与上传：Paolo Massa，原Flickr链接 https://www.flickr.com/photos/phauly/24917406/
+许可说明：Commons同时含美国未续期公有领域说明及Flickr CC BY-SA 2.0复核记录，具体以原页为准。图像中两人共同出现，不表示会议合影。
+
+6. Herbert A. Simon
+本地：simon.jpg
+来源：https://commons.wikimedia.org/wiki/File:Herbert_Simon_close-up_(cropped).jpg
+日期：1981年3月19日。
+来源机构：Rochester Institute of Technology，News & Events。
+原始档案：https://digitalarchive.rit.edu/xmlui/handle/1850/20349
+许可：文件页标注美国公有领域（无版权声明且未登记）情形，具体司法辖区说明见原页。
+
+7. Ray Solomonoff
+本地：solomonoff.jpg
+来源：https://raysolomonoff.com/ （Ray Solomonoff纪念首页ray1.jpg）
+摄影者：Juergen Schmidhuber，首页明确署名“Ray Solomonoff at IDSIA. Picture by Juergen Schmidhuber”。
+许可情况：纪念网站未单列图片复用许可，不标称开放授权；保留来源供课堂识别，另行公开分发前宜确认使用条件。
+其他资料：https://raysolomonoff.com/rayslife/rayslife.html
+
+说明：本次替换解决了原先头像仅写“课程已有拼图”的来源不清问题。人物卡内及assets/portraits_web/人物照片来源与许可.txt均逐项列出来源。
