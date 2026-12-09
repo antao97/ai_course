@@ -30,7 +30,8 @@ textarea,
 }
 
 button,
-.back-to-lecture {
+.back-to-lecture,
+.flow button {
   min-height: 44px;
   padding: 9px 16px;
   border-radius: 5px;
@@ -296,6 +297,12 @@ body:has(> .flow) {
 .flow {
   box-sizing: border-box;
   font-size: 15px;
+}
+
+.flow button {
+  padding: 9px 16px;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .flow-top {
